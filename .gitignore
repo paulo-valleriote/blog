@@ -3,3 +3,5 @@ dist/
 .astro/
 .env
 .impeccable/config.local.json
+# Imagens de terceiros: só referência local, nunca versionar.
+docs/references/

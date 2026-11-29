@@ -46,7 +46,7 @@ Leitor chega por link direto (perfil, currículo, repositório) ou busca. Autor 
 
 ## Evidence on Hand
 
-As imagens em `docs/references/` são conceitos de terceiros, só referência visual: nomes, textos, fotos e ilustrações delas não são conteúdo do blog.
+As imagens em `docs/references/` (só locais, fora do Git) são conceitos de terceiros, só referência visual: nomes, textos, fotos e ilustrações delas não são conteúdo do blog.
 
 - Sobre mim: texto do LinkedIn de Paulo e formação do currículo, em `src/content/about/`.
 - Ilustração do topo: `src/assets/hero-illustration.png`, gerada por Paulo no ChatGPT.
