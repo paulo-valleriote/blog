@@ -74,7 +74,7 @@ a.button:hover { background: var(--accent-hover); color: var(--accent-ink); }
   .section-head { align-self: start; }
   .section.wide { grid-template-columns: minmax(0, 1fr); }
   .cards { grid-template-columns: minmax(0, 2fr) minmax(0, 1fr); }
-  .cards .featured { grid-row: span 3; }
+  .cards .featured { grid-row: span 2; }
 }
 .all { margin: 2rem 0 0; font-weight: 650; }
 .all a { text-decoration-color: var(--accent); }

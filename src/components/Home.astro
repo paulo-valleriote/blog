@@ -52,12 +52,12 @@ const art = Object.values(
 
   <Section id="projects" number="02" title={t.projectsTitle} wide>
     <ul class="cards">
-      {projects[locale].map((p) => (
-        <li class:list={{ featured: p.image }}>
+      {projects[locale].map((p, i) => (
+        <li class:list={{ featured: i === 0 }}>
           <article>
             {p.image && (
               <a class="shot" href={p.links[0]!.href} target="_blank" rel="noopener">
-                <Image src={p.image.src} alt={p.image.alt} widths={[480, 960, 1440]} sizes="(min-width: 60rem) 48rem, 90vw" />
+                <Image src={p.image.src} alt={p.image.alt} widths={[480, 960, 1440]} sizes={i === 0 ? '(min-width: 60rem) 48rem, 90vw' : '(min-width: 60rem) 24rem, 90vw'} />
               </a>
             )}
             <div>

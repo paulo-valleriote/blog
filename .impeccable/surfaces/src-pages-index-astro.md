@@ -9,7 +9,7 @@ related_targets: ["src/components/Home.astro","src/components/Post.astro"]
 
 Escopo: `/`, `/pt-br/`, páginas de post. Modo: Read.
 Público e tarefa: recrutadores e pares entendem quem é Paulo e como pensa.
-Home (abordagem pessoal): saudação em 1ª pessoa, sobre, projetos (Legnaris em destaque; Bardo, Sysbox e job-hunt à direita), 3 artigos recentes com página /articles/, experiência detalhada por último; ícones de redes no topo. Ilustração 3D no topo.
+Home (abordagem pessoal): saudação em 1ª pessoa, sobre, projetos (Legnaris em destaque; Sysbox com captura e Bardo à direita), 3 artigos recentes com página /articles/, experiência detalhada por último; ícones de redes no topo. Ilustração 3D no topo.
 Em aberto: outras redes além de LinkedIn e GitHub.
 
 ## Direction contract

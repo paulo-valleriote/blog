@@ -2,6 +2,7 @@ import { faGithub, faLinkedinIn } from '@fortawesome/free-brands-svg-icons';
 import { faEnvelope } from '@fortawesome/free-solid-svg-icons';
 import type { Locale } from './parity';
 import legnarisShot from '../assets/legnaris.png';
+import sysboxShot from '../assets/sysbox.png';
 
 // Facts only: LinkedIn, resume and public GitHub repositories.
 type Job = { title: string; meta: string; points: string[] };
@@ -59,16 +60,16 @@ export const projects: Record<Locale, Project[]> = {
   en: [
     { title: 'Legnaris', meta: 'Go · MongoDB · React', text: 'A living fifth-edition character sheet: change one value and the rest follows.', links: legnarisLinks('Visit', 'Code'),
       image: { src: legnarisShot, alt: 'Legnaris home page: a ruined castle above lava and a live strength score calculator.' } },
+    { title: 'Sysbox', meta: 'TypeScript', text: 'An offline, local-only playground to build a system design from components and simulate how it behaves under pressure.', links: [{ label: 'Visit', href: 'https://sysbox.paulovalleriote.io/' }, { label: 'Code', href: 'https://github.com/paulo-valleriote/sysbox' }],
+      image: { src: sysboxShot, alt: 'Sysbox home page: a simulated system design with a client, service, queue and database under load.' } },
     { title: 'Meu Amigo Bardo', meta: 'JavaScript', text: 'A chatbot with tabletop RPG features.', links: [{ label: 'Code', href: bard }] },
-    { title: 'Sysbox', meta: 'TypeScript', text: 'An offline, local-only playground to build a system design from components and simulate how it behaves under pressure.', links: [{ label: 'Code', href: 'https://github.com/paulo-valleriote/sysbox' }] },
-    { title: 'job-hunt', meta: 'Python', text: 'A local assistant to find job openings, screen them against a profile, tailor resumes and track applications.', links: [{ label: 'Code', href: 'https://github.com/paulo-valleriote/job-hunt' }] },
   ],
   'pt-br': [
     { title: 'Legnaris', meta: 'Go · MongoDB · React', text: 'Uma ficha viva de personagem da quinta edição: mude um valor e o resto acompanha.', links: legnarisLinks('Visitar', 'Código'),
       image: { src: legnarisShot, alt: 'Página inicial do Legnaris: um castelo em ruínas sobre lava e uma calculadora de força ao vivo.' } },
+    { title: 'Sysbox', meta: 'TypeScript', text: 'Um playground offline e local para montar um system design com componentes e simular como ele se comporta sob pressão.', links: [{ label: 'Visitar', href: 'https://sysbox.paulovalleriote.io/' }, { label: 'Código', href: 'https://github.com/paulo-valleriote/sysbox' }],
+      image: { src: sysboxShot, alt: 'Página inicial do Sysbox: um system design simulado com cliente, serviço, fila e banco de dados sob carga.' } },
     { title: 'Meu Amigo Bardo', meta: 'JavaScript', text: 'Chatbot com funcionalidades de RPG de mesa.', links: [{ label: 'Código', href: bard }] },
-    { title: 'Sysbox', meta: 'TypeScript', text: 'Um playground offline e local para montar um system design com componentes e simular como ele se comporta sob pressão.', links: [{ label: 'Código', href: 'https://github.com/paulo-valleriote/sysbox' }] },
-    { title: 'job-hunt', meta: 'Python', text: 'Assistente local para buscar vagas, triar contra um perfil, gerar currículo sob medida e registrar candidaturas.', links: [{ label: 'Código', href: 'https://github.com/paulo-valleriote/job-hunt' }] },
   ],
 };
 
