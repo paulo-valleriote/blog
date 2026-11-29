@@ -1,34 +1,53 @@
 # paulovalleriote.io
 
-    npm install
-    npm run dev      # inclui rascunhos
-    npm test
-    npm run build    # rascunhos ficam de fora
+My personal blog and portfolio: behind-the-scenes write-ups of my projects and
+notes on technical subjects, in English and Brazilian Portuguese.
 
-## Escrever um post
+**→ [paulovalleriote.io](https://paulovalleriote.io)** ·
+[Versão em português](https://paulovalleriote.io/pt-br/)
 
-Crie o mesmo nome de arquivo em `src/content/posts/en/` e `src/content/posts/pt-br/`
-(`.md` ou `.mdx`):
+## Highlights
 
-    ---
-    title: "..."
-    description: "..."
-    date: 2026-01-31
-    type: project   # ou note
-    draft: false
-    ---
+- Static site built with [Astro](https://astro.build), with posts written in
+  Markdown or MDX.
+- Bilingual by construction: the build fails if a post is missing a language.
+- Deployed to GitHub Pages by GitHub Actions on every push to `main`.
+- Colors borrowed from [Legnaris](https://legnaris.paulovalleriote.io/), another
+  project of mine.
 
-O build falha se faltar um idioma ou se `date`, `type` ou `draft` diferirem.
+## Running locally
 
-## Conteúdo fixo
+```sh
+npm install
+npm run dev      # includes drafts
+npm test
+npm run build    # drafts are left out
+```
 
-- Sobre mim: `src/content/about/{en,pt-br}.md`.
-- Contatos: rodapé em `src/layouts/Base.astro`. O link de email só aparece se
-  `PUBLIC_CONTACT_EMAIL` estiver definido (`.env` local e, no GitHub, em
-  Settings → Secrets and variables → Actions → Variables).
-- Ilustração: `src/assets/hero-illustration.png` (gerada no ChatGPT).
+## Writing a post
 
-## Deploy
+Create a file with the same name in `src/content/posts/en/` and
+`src/content/posts/pt-br/`:
 
-Push na `main` publica via GitHub Actions. No repositório: Settings → Pages →
-Source "GitHub Actions" e Custom domain `paulovalleriote.io`.
+```yaml
+---
+title: "..."
+description: "..."
+date: 2026-01-31
+type: project   # or note
+draft: false
+---
+```
+
+`date`, `type` and `draft` must match between the two languages.
+
+## Where things live
+
+| Content | Path |
+|---|---|
+| About me | `src/content/about/` |
+| Experience, projects and social links | `src/lib/profile.ts` |
+| Interface strings | `src/lib/ui.ts` |
+
+The email link only appears when `PUBLIC_CONTACT_EMAIL` is set, either in a local
+`.env` file or as a GitHub Actions repository variable.
