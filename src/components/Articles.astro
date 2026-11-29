@@ -1,0 +1,18 @@
+---
+import Base from '../layouts/Base.astro';
+import ArticleList from './ArticleList.astro';
+import { getPosts } from '../lib/posts';
+import { ui } from '../lib/ui';
+import type { Locale } from '../lib/parity';
+
+const { locale } = Astro.props as { locale: Locale };
+const t = ui[locale];
+const posts = await getPosts(locale);
+---
+<Base locale={locale} title={t.articles} path="articles/">
+  <div class="post">
+    <header><h1>{t.articles}</h1></header>
+    <ArticleList locale={locale} posts={posts} heading="h2" />
+    <p class="back"><a href={t.home}>{t.goHome}</a></p>
+  </div>
+</Base>

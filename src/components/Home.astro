@@ -1,0 +1,86 @@
+---
+import { getEntry, render } from 'astro:content';
+import { Image } from 'astro:assets';
+import Base from '../layouts/Base.astro';
+import Section from './Section.astro';
+import ArticleList from './ArticleList.astro';
+import { getPosts } from '../lib/posts';
+import { ui } from '../lib/ui';
+import { experience, projects, socials } from '../lib/profile';
+import type { Locale } from '../lib/parity';
+
+const { locale } = Astro.props as { locale: Locale };
+const t = ui[locale];
+const posts = await getPosts(locale);
+
+const about = await getEntry('about', locale);
+if (!about) throw new Error(`Missing src/content/about/${locale}.md`);
+const showAbout = import.meta.env.DEV || !about.data.draft;
+const { Content: About } = await render(about);
+
+// The hero illustration appears once the file exists.
+const art = Object.values(
+  import.meta.glob<{ default: ImageMetadata }>('../assets/hero-illustration.{png,webp}', { eager: true }),
+)[0]?.default;
+---
+<Base locale={locale}>
+  <div class:list={['hero', { 'has-art': art }]}>
+    <div>
+      <h1><span class="hello">{t.hello}</span> <span>Paulo</span> <span>Valleriote</span></h1>
+      <p class="intro">{t.now} <a href={locale === 'en' ? 'https://www.pismo.io/' : 'https://www.pismo.io/pt/'} target="_blank" rel="noopener">Pismo (Visa)</a>{t.nowEnd}</p>
+      <div class="actions">
+        <a class="button" href="#articles">{t.cta}</a>
+        <ul class="icons" aria-label={t.contact}>
+          {socials.map((s) => (
+            <li>
+              <a href={s.href} target="_blank" rel="noopener" aria-label={s.label} title={s.label}>
+                <svg viewBox={`0 0 ${s.icon[0]} ${s.icon[1]}`} aria-hidden="true"><path d={s.icon[4] as string} /></svg>
+              </a>
+            </li>
+          ))}
+        </ul>
+      </div>
+    </div>
+    {art && <Image src={art} alt={t.illustrationAlt} widths={[480, 720, 1024]} sizes="(min-width: 60rem) 40vw, 90vw" loading="eager" fetchpriority="high" />}
+  </div>
+
+  <Section id="about" number="01" title={t.about}>
+    {showAbout
+      ? <div class="prose">{about.data.draft && <p class="draft">{t.draft}</p>}<About /></div>
+      : <p class="lede">{t.description}</p>}
+  </Section>
+
+  <Section id="projects" number="02" title={t.projectsTitle} wide>
+    <ul class="cards">
+      {projects[locale].map((p) => (
+        <li class:list={{ featured: p.image }}>
+          <article>
+            {p.image && (
+              <a class="shot" href={p.links[0]!.href} target="_blank" rel="noopener">
+                <Image src={p.image.src} alt={p.image.alt} widths={[480, 960, 1440]} sizes="(min-width: 60rem) 48rem, 90vw" />
+              </a>
+            )}
+            <div>
+              <h3>{p.title}</h3>
+              <p>{p.text}</p>
+              <p class="meta">{p.meta}</p>
+              {p.links.length > 0 && <p class="links">{p.links.map((l) => <a href={l.href} target="_blank" rel="noopener" aria-label={`${l.label}: ${p.title}`}>{l.label}</a>)}</p>}
+            </div>
+          </article>
+        </li>
+      ))}
+    </ul>
+  </Section>
+
+  <Section id="articles" number="03" title={t.articles}>
+    <ArticleList locale={locale} posts={posts.slice(0, 3)} />
+    <p class="all"><a href={`${t.home}articles/`}>{t.allArticles}</a></p>
+  </Section>
+  <Section id="experience" number="04" title={t.experience}>
+    <ul class="rows">
+      {experience[locale].map((e) => (
+        <li><article><h3>{e.title}</h3><p class="meta">{e.meta}</p><ul class="points">{e.points.map((p) => <li>{p}</li>)}</ul></article></li>
+      ))}
+    </ul>
+  </Section>
+</Base>

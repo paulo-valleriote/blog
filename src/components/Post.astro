@@ -1,0 +1,26 @@
+---
+import { render, type CollectionEntry } from 'astro:content';
+import Base from '../layouts/Base.astro';
+import { slugOf } from '../lib/posts';
+import { ui, formatDate } from '../lib/ui';
+import type { Locale } from '../lib/parity';
+
+const { locale, post } = Astro.props as { locale: Locale; post: CollectionEntry<'posts'> };
+const t = ui[locale];
+const { Content } = await render(post);
+---
+<Base locale={locale} title={post.data.title} description={post.data.description} path={`posts/${slugOf(post.id)}/`}>
+  <article class="post">
+    <header>
+      <h1>{post.data.title}</h1>
+      <p class="lede">{post.data.description}</p>
+      <p class="meta">
+        {post.data.draft && <strong>{t.draft}</strong>}
+        <span>{t[post.data.type]}</span>
+        <time datetime={post.data.date.toISOString()}>{formatDate(post.data.date, locale)}</time>
+      </p>
+    </header>
+    <div class="prose"><Content /></div>
+    <p class="back"><a href={`${t.home}articles/`}>{t.back}</a></p>
+  </article>
+</Base>

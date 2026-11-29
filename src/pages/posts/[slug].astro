@@ -1,0 +1,9 @@
+---
+import Post from '../../components/Post.astro';
+import { getPosts, slugOf } from '../../lib/posts';
+
+export async function getStaticPaths() {
+  return (await getPosts('en')).map((post) => ({ params: { slug: slugOf(post.id) }, props: { post } }));
+}
+---
+<Post locale="en" post={Astro.props.post} />

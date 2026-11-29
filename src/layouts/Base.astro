@@ -1,0 +1,67 @@
+---
+import '@fontsource-variable/archivo/wdth.css';
+import '../styles/global.css';
+import { ui } from '../lib/ui';
+import { socials } from '../lib/profile';
+import type { Locale } from '../lib/parity';
+
+interface Props { locale: Locale; title?: string; description?: string; path?: string; noindex?: boolean }
+const { locale, title, description, path = '', noindex = false } = Astro.props;
+const t = ui[locale];
+const other: Locale = locale === 'en' ? 'pt-br' : 'en';
+const fullTitle = title ? `${title} · Paulo Valleriote` : 'Paulo Valleriote';
+const desc = description ?? t.description;
+const url = (l: Locale) => new URL(ui[l].home + path, Astro.site).href;
+---
+<!doctype html>
+<html lang={t.lang}>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{fullTitle}</title>
+    <meta name="description" content={desc} />
+    <meta name="theme-color" content="#061516" />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    {noindex ? <meta name="robots" content="noindex" /> : (
+      <>
+        <link rel="canonical" href={url(locale)} />
+        <link rel="alternate" hreflang="en" href={url('en')} />
+        <link rel="alternate" hreflang="pt-BR" href={url('pt-br')} />
+        <link rel="alternate" hreflang="x-default" href={url('en')} />
+        <meta property="og:title" content={fullTitle} />
+        <meta property="og:description" content={desc} />
+        <meta property="og:url" content={url(locale)} />
+        <meta property="og:type" content={path ? 'article' : 'website'} />
+      </>
+    )}
+  </head>
+  <body>
+    <a class="skip" href="#content">{t.skip}</a>
+    <header class="top wrap">
+      <nav aria-label={t.nav}>
+        <ol>
+          {[['about', t.about], ['projects', t.projects], ['articles', t.articles], ['experience', t.experience]].map(([id, label], i) => (
+            <li><a href={`${t.home}#${id}`}><span aria-hidden="true">0{i + 1}</span>{label}</a></li>
+          ))}
+        </ol>
+      </nav>
+      <a class="lang" href={ui[other].home + path} hreflang={t.switchLang} lang={t.switchLang}>{t.switchTo}</a>
+    </header>
+    <main id="content" class="wrap"><slot /></main>
+    <footer class="wrap">
+      <a href={t.home}>Paulo Valleriote</a>
+      <ul aria-label={t.contact}>
+        {socials.map((s) => <li><a href={s.href} target="_blank" rel="noopener">{s.label}</a></li>)}
+      </ul>
+      <span>© {new Date().getFullYear()}</span>
+    </footer>
+    <script>
+      // Links to other sites open in a new tab, including those written in articles.
+      for (const link of document.querySelectorAll<HTMLAnchorElement>('a[href^="http"]')) {
+        if (link.origin === location.origin) continue;
+        link.target = '_blank';
+        link.rel = 'noopener';
+      }
+    </script>
+  </body>
+</html>

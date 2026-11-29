@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://paulovalleriote.io/sitemap-index.xml

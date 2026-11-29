@@ -1,0 +1,16 @@
+---
+import Base from '../layouts/Base.astro';
+import { ui } from '../lib/ui';
+// GitHub Pages serves one 404 for the whole site, so it speaks both languages.
+---
+<Base locale="en" title={ui.en.notFound} noindex>
+  <div class="lost">
+    <h1>{ui.en.notFound}</h1>
+    <p>{ui.en.notFoundText}</p>
+    <a class="button" href="/">{ui.en.goHome}</a>
+    <div lang="pt-BR">
+      <p>{ui['pt-br'].notFound}. {ui['pt-br'].notFoundText}</p>
+      <a href="/pt-br/">{ui['pt-br'].goHome}</a>
+    </div>
+  </div>
+</Base>
