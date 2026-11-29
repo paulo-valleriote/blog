@@ -172,7 +172,7 @@ a.button:hover { background: var(--accent-hover); color: var(--accent-ink); }
 .prose blockquote p:last-child { margin: 0; }
 .prose pre { padding: 1.25rem; border: 1px solid var(--line); border-radius: 6px; overflow-x: auto; font-size: 0.875rem; line-height: 1.6; background: var(--band) !important; }
 .prose :not(pre) > code { background: var(--raised); padding: 0.1em 0.35em; border-radius: 4px; font-size: 0.9em; }
-.prose table { display: block; overflow-x: auto; border-collapse: collapse; font-variant-numeric: tabular-nums; }
+.prose table { display: block; overflow-x: auto; margin: 0 0 1.5rem; border-collapse: collapse; font-variant-numeric: tabular-nums; }
 .prose th, .prose td { border-bottom: 1px solid var(--line); padding: 0.5rem 1rem 0.5rem 0; text-align: left; }
 .prose summary { display: inline-flex; align-items: center; min-height: 2.75rem; padding: 0 1.25rem; border: 1px solid var(--accent); border-radius: 6px; font-weight: 650; font-size: 0.9375rem; cursor: pointer; list-style: none; }
 .prose summary::-webkit-details-marker { display: none; }
