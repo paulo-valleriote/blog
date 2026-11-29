@@ -1,0 +1,140 @@
+---
+import { Image, getImage } from 'astro:assets';
+import { faPause, faPlay } from '@fortawesome/free-solid-svg-icons';
+import figure from '../assets/hero/figure.png';
+import die from '../assets/hero/die.png';
+import mug from '../assets/hero/mug.png';
+import prompt from '../assets/hero/prompt.png';
+import book from '../assets/hero/book.png';
+import { ui } from '../lib/ui';
+import type { Locale } from '../lib/parity';
+
+const t = ui[(Astro.props as { locale: Locale }).locale];
+
+// The layers are cut from hero-illustration.png; x and y are their position on that 1024x1536 canvas.
+const W = 1024;
+const H = 1536;
+const place = (src: ImageMetadata, x: number, y: number) =>
+  `left:${(x / W) * 100}%;top:${(y / H) * 100}%;width:${(src.width / W) * 100}%`;
+
+// reach: pixels travelled toward the pointer. lift, turn and time shape the idle float.
+const items = [
+  { src: die, x: 135, y: 366, reach: 22, lift: 10, turn: 4, time: 5.6, delay: -1.2 },
+  { src: mug, x: 70, y: 605, reach: 17, lift: 8, turn: 2.5, time: 6.8, delay: -3.9 },
+  { src: prompt, x: 766, y: 414, reach: 26, lift: 9, turn: 3, time: 6.2, delay: -2.5 },
+  { src: book, x: 804, y: 683, reach: 14, lift: 7, turn: 3, time: 7.6, delay: -5.1 },
+];
+
+// Optional depth map on the same canvas: when the file exists, the figure also turns in WebGL.
+const depthMap = Object.values(
+  import.meta.glob<{ default: ImageMetadata }>('../assets/hero/depth.{png,webp}', { eager: true }),
+)[0]?.default;
+const depth = depthMap && (await getImage({ src: depthMap, width: 512, format: 'webp', quality: 90 }));
+---
+<div class="art" data-depth={depth?.src} data-box={`${177 / W},${177 / H},${figure.width / W},${figure.height / H}`}>
+  <div class="stage" role="img" aria-label={t.illustrationAlt}>
+    <div class="layer subject" style={place(figure, 177, 177)}>
+      <div class="figure">
+        <Image src={figure} alt="" widths={[360, 500, 715]} sizes="(min-width: 60rem) 28vw, 63vw" loading="eager" fetchpriority="high" />
+      </div>
+    </div>
+    {items.map((i) => (
+      <div class:list={['layer', 'item', { behind: i.src === book }]} style={`${place(i.src, i.x, i.y)};--reach:${i.reach};--lift:${i.lift}px;--turn:${i.turn}deg;--time:${i.time}s;--delay:${i.delay}s`}>
+        <div class="drift">
+          <Image src={i.src} alt="" widths={[Math.round(i.src.width * 0.6), i.src.width]} sizes="(min-width: 60rem) 8vw, 18vw" loading="eager" />
+        </div>
+      </div>
+    ))}
+  </div>
+  <button type="button" class="motion-toggle" hidden data-pause={t.pauseMotion} data-play={t.playMotion}>
+    {[['pause', faPause], ['play', faPlay]].map(([name, icon]) => {
+      const [w, h, , , d] = (icon as typeof faPause).icon;
+      return <svg class={name as string} viewBox={`0 0 ${w} ${h}`} aria-hidden="true"><path d={d as string} /></svg>;
+    })}
+  </button>
+</div>
+
+<script>
+  import { createDepth } from '../lib/depth';
+
+  const art = document.querySelector<HTMLElement>('.art');
+  if (art) start(art);
+
+  function start(art: HTMLElement) {
+    const button = art.querySelector<HTMLButtonElement>('.motion-toggle')!;
+    const reduced = matchMedia('(prefers-reduced-motion: reduce)');
+    const target = { x: 0, y: 0 };
+    const now = { x: 0, y: 0 };
+    let paused = false;
+    let visible = true;
+    let frame = 0;
+    let depth: ((x: number, y: number) => void) | undefined;
+
+    const running = () => !paused && visible && !reduced.matches && !document.hidden;
+
+    function render() {
+      art.style.setProperty('--px', now.x.toFixed(4));
+      art.style.setProperty('--py', now.y.toFixed(4));
+      depth?.(now.x, now.y);
+    }
+
+    // Eases toward the pointer and stops requesting frames once settled.
+    function step() {
+      frame = 0;
+      now.x += (target.x - now.x) * 0.08;
+      now.y += (target.y - now.y) * 0.08;
+      const settled = Math.abs(target.x - now.x) + Math.abs(target.y - now.y) < 0.001;
+      if (settled) Object.assign(now, target);
+      render();
+      if (!settled) wake();
+    }
+    const wake = () => { if (!frame && running()) frame = requestAnimationFrame(step); };
+
+    function aim(x: number, y: number) {
+      target.x = x;
+      target.y = y;
+      wake();
+    }
+
+    function sync() {
+      art.classList.toggle('live', !reduced.matches);
+      art.classList.toggle('still', !running());
+      button.hidden = reduced.matches;
+      button.classList.toggle('paused', paused);
+      button.setAttribute('aria-label', paused ? button.dataset.play! : button.dataset.pause!);
+      button.title = button.getAttribute('aria-label')!;
+      if (reduced.matches) {
+        Object.assign(target, { x: 0, y: 0 });
+        Object.assign(now, target);
+        render();
+      }
+      if (running()) wake();
+      else { cancelAnimationFrame(frame); frame = 0; }
+    }
+
+    addEventListener('pointermove', (e) => {
+      if (e.pointerType === 'touch' || !running()) return;
+      const box = art.getBoundingClientRect();
+      const dx = e.clientX - (box.left + box.width / 2);
+      const dy = e.clientY - (box.top + box.height * 0.4);
+      // Full strength over the art, fading out within 320px of its edges.
+      const gap = Math.hypot(Math.max(Math.abs(dx) - box.width / 2, 0), Math.max(box.top - e.clientY, e.clientY - box.bottom, 0));
+      const near = Math.max(1 - gap / 320, 0);
+      const clamp = (v: number) => Math.min(Math.max(v, -1), 1);
+      aim(clamp(dx / (box.width / 2)) * near, clamp(dy / (box.height / 2)) * near);
+    }, { passive: true });
+    document.documentElement.addEventListener('pointerleave', () => aim(0, 0));
+    button.addEventListener('click', () => { paused = !paused; sync(); });
+    reduced.addEventListener('change', sync);
+    document.addEventListener('visibilitychange', sync);
+    new IntersectionObserver(([entry]) => { visible = entry!.isIntersecting; sync(); }).observe(art);
+
+    sync();
+
+    if (art.dataset.depth) {
+      createDepth(art, art.dataset.depth, art.dataset.box!.split(',').map(Number))
+        .then((draw) => { depth = draw; render(); })
+        .catch((error) => console.warn('Depth effect unavailable', error));
+    }
+  }
+</script>
