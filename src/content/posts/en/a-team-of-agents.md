@@ -3,6 +3,7 @@ title: "Opus leads, DeepSeek executes: my team of agents"
 description: "How I use OpenBot with separate roles to plan, implement and review, how the team got to this shape and what shipped in under three days."
 date: 2026-11-29
 type: project
+tags: [ai, agents]
 draft: false
 ---
 

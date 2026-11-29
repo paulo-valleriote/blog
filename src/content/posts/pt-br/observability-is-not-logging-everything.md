@@ -3,6 +3,7 @@ title: "Observabilidade não é logar tudo"
 description: "Do cliente de banco e da intuição aos logs, alertas, traces e percentis: o que registrar, o que deixar de fora e como começar a praticar."
 date: 2026-11-29
 type: note
+tags: [backend, observability]
 draft: false
 ---
 

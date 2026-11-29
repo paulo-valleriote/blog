@@ -3,6 +3,7 @@ title: "Opus manda, DeepSeek executa: meu time de agentes"
 description: "Como uso o OpenBot com papéis diferentes para planejar, implementar e revisar, como o time chegou nesse formato e o que saiu em menos de três dias."
 date: 2026-11-29
 type: project
+tags: [ai, agents]
 draft: false
 ---
 

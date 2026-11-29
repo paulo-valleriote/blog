@@ -3,6 +3,7 @@ title: "Observability is not logging everything"
 description: "From a database client and intuition to logs, alerts, traces and percentiles: what to record, what to leave out and how to start practicing."
 date: 2026-11-29
 type: note
+tags: [backend, observability]
 draft: false
 ---
 
