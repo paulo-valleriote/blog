@@ -221,6 +221,9 @@ A direção para componentes novos é **tátil e marcante**: presença clara, co
 ### Linhas de artigo e experiência
 Lista sem caixa, separada por linhas `osso-linha`. Título em `title`, metadados em 0.875rem `osso-apagado`. A linha inteira do artigo é clicável pelo link do título; no hover, o título fica em lava claro.
 
+### Tags e filtro
+Na linha do artigo e no cabeçalho do post, as tags são links de texto com `#`, em `meta`, `osso-apagado`, com sublinhado laranja. Na página de artigos, o filtro é uma fileira de botões de altura `target`, canto `md` e borda `osso-linha`; o escolhido é preenchido em laranja lava. Um filtro por vez, guardado em `?tag=`.
+
 ### Navigation
 Menu numerado no topo, em maiúsculas, sem sublinhado; hover em lava claro. O seletor de idioma é um link sublinhado à direita. Há um link para pular ao conteúdo.
 

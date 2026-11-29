@@ -3,6 +3,7 @@ title: "Rules should be enforced, not remembered"
 description: "Now the rule breaks the build: checks instead of prose, the test as the contract, context on demand and agents in parallel."
 date: 2026-11-19
 type: project
+tags: [ai, agents, architecture, testing]
 draft: false
 ---
 

@@ -24,8 +24,9 @@ A portfolio that shows how I think, not only what I shipped: behind-the-scenes w
 ## Features
 
 - **Two kinds of posts:** project write-ups and technical notes, in Markdown or MDX.
+- **Tags:** every post has them, and the articles page filters by tag (`/articles/?tag=ai`).
 - **Bilingual:** every page exists in English and Brazilian Portuguese.
-- **Parity check:** the build fails if a post is missing a language, or if its date, type or draft flag differ between them.
+- **Parity check:** the build fails if a post is missing a language, or if its date, type, tags or draft flag differ between them.
 - **Drafts:** they show in `npm run dev` and are left out of the build.
 - **Portfolio:** about, projects, experience and social links on the home page.
 - **Shared identity:** the colors come from [Legnaris](https://legnaris.paulovalleriote.io/), another project of mine.
@@ -53,17 +54,19 @@ title: "..."
 description: "..."
 date: 2026-01-31
 type: project   # or note
+tags: [ai]      # one or more ids from src/lib/tags.ts
 draft: false
 ---
 ```
 
-`date`, `type` and `draft` must match between the two languages. A push to `main` publishes the site.
+`date`, `type`, `tags` and `draft` must match between the two languages. A push to `main` publishes the site.
 
 | Content | Path |
 | --- | --- |
 | About me | `src/content/about/` |
 | Experience, projects and social links | `src/lib/profile.ts` |
 | Interface strings | `src/lib/ui.ts` |
+| Tags and their labels | `src/lib/tags.ts` |
 
 The email link only appears when `PUBLIC_CONTACT_EMAIL` is set, either in a local `.env` file or as a GitHub Actions repository variable.
 

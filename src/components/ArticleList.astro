@@ -1,5 +1,6 @@
 ---
 import type { CollectionEntry } from 'astro:content';
+import TagList from './TagList.astro';
 import { slugOf } from '../lib/posts';
 import { ui, formatDate } from '../lib/ui';
 import type { Locale } from '../lib/parity';
@@ -11,11 +12,12 @@ const Heading = heading;
 {posts.length === 0 ? <p class="empty">{t.noArticles}</p> : (
   <ul class="rows">
     {posts.map((p) => (
-      <li>
+      <li data-tags={p.data.tags.join(' ')}>
         <article class="linked">
           <Heading><a href={`${t.home}posts/${slugOf(p.id)}/`}>{p.data.title}</a></Heading>
           <p class="meta">{p.data.draft && <strong>{t.draft}</strong>}<span>{t[p.data.type]}</span><time datetime={p.data.date.toISOString()}>{formatDate(p.data.date, locale)}</time></p>
           <p>{p.data.description}</p>
+          <TagList locale={locale} ids={p.data.tags} />
         </article>
       </li>
     ))}

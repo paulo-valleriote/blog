@@ -146,15 +146,33 @@ a.button:hover { background: var(--accent-hover); color: var(--accent-ink); }
 .shot:focus-visible { outline-offset: -4px; }
 .links { display: flex; gap: 1.5rem; margin: 0; }
 .links a { display: inline-flex; align-items: center; min-width: 2.75rem; min-height: 2.75rem; font-weight: 650; text-decoration-color: var(--accent); }
-.rows > li + li { border-top: 1px solid var(--line); }
+/* Counted among visible rows, so a filtered list keeps its top edge clean. */
+.rows > li:not([hidden]) ~ li { border-top: 1px solid var(--line); }
 .rows article { position: relative; padding-block: 1.75rem; }
-.rows > li:first-child article { padding-top: 0; }
+.rows > li:not(li:not([hidden]) ~ li) article { padding-top: 0; }
 .rows h3 { font-size: 1.625rem; font-weight: 350; margin-bottom: 0.5rem; }
 .rows :is(h2, h3) a { text-decoration: none; }
 /* The title link covers the whole row, so what lights up on hover is what can be clicked. */
 .rows .linked :is(h2, h3) a::after { content: ''; position: absolute; inset: 0; }
 .rows .linked:hover :is(h2, h3) { color: var(--accent-hover); }
-.rows article > p:last-child { margin: 0; color: var(--muted); max-width: 60ch; }
+.rows article > p:not(.meta) { margin: 0; color: var(--muted); max-width: 60ch; }
+.tags { display: flex; flex-wrap: wrap; column-gap: 0.875rem; list-style: none; margin: 0; padding: 0; font-size: 0.875rem; }
+.tags a { position: relative; display: inline-flex; align-items: center; min-height: 2.75rem; color: var(--muted); text-decoration-color: var(--accent); }
+.tags a:hover { color: var(--accent-hover); }
+/* The target reaches halfway into each gap, so short tags get the width without spreading the row. */
+.tags a::after { content: ''; position: absolute; inset: 0 -0.4375rem; }
+/* The first tag has the margin to its left to grow into, which keeps a two-letter one easy to hit. */
+.tags li:first-child a::after { left: -1.25rem; }
+/* Tags sit above the link that covers the row, and the last row ends flush with them. */
+.rows .tags { margin: 0.5rem 0 -0.75rem; }
+.rows .tags a { z-index: 1; }
+.filter { display: flex; flex-wrap: wrap; gap: 0.5rem; margin-bottom: 2.5rem; }
+.filter[hidden] { display: none; }
+.filter button { min-width: 2.75rem; min-height: 2.75rem; padding: 0 1rem; border: 1px solid var(--line); border-radius: 6px; background: transparent; color: var(--text); font: 650 0.9375rem var(--font); cursor: pointer; }
+.filter button:hover { color: var(--accent-hover); border-color: var(--accent-hover); }
+.filter button[aria-pressed="true"] { background: var(--accent); border-color: var(--accent); color: var(--accent-ink); }
+.filter button[aria-pressed="true"]:hover { background: var(--accent-hover); border-color: var(--accent-hover); }
+.visually-hidden { position: absolute; width: 1px; height: 1px; margin: 0; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
 .meta { display: flex; flex-wrap: wrap; gap: 0.25rem 1.25rem; font-size: 0.875rem; color: var(--muted); font-variant-numeric: tabular-nums; }
 .meta strong, .draft { color: var(--accent-hover); font-weight: 650; }
 
@@ -202,6 +220,7 @@ footer a { display: inline-flex; align-items: center; min-width: 2.75rem; min-he
   .section { display: block; }
   .section-head { break-after: avoid; margin-bottom: 2rem; }
   .cards article, .rows article { break-inside: avoid; }
+  .filter { display: none; }
   .hero { display: block; min-height: 0; padding-block: 1rem 2rem; }
   .art { width: 14rem; margin: 2rem auto 0; break-inside: avoid; }
   /* The depth canvas does not print, so paper gets the plain figure back. */

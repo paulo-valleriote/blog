@@ -1,0 +1,11 @@
+---
+import { tags, type Tag } from '../lib/tags';
+import { ui } from '../lib/ui';
+import type { Locale } from '../lib/parity';
+
+const { locale, ids } = Astro.props as { locale: Locale; ids: Tag[] };
+const t = ui[locale];
+---
+<ul class="tags" aria-label={t.tags}>
+  {ids.map((id) => <li><a href={`${t.home}articles/?tag=${id}`}><span aria-hidden="true">#</span>{tags[id][locale]}</a></li>)}
+</ul>

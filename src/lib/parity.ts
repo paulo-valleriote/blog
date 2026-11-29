@@ -1,9 +1,9 @@
 export const locales = ['en', 'pt-br'] as const;
 export type Locale = (typeof locales)[number];
 
-type Entry = { id: string; data: { date: Date; type: string; draft: boolean } };
+type Entry = { id: string; data: { date: Date; type: string; draft: boolean; tags: string[] } };
 
-/** Throws unless every post exists in every locale with matching date, type and draft flag. */
+/** Throws unless every post exists in every locale with matching date, type, tags and draft flag. */
 export function assertParity(entries: Entry[]): void {
   const bySlug = new Map<string, Map<string, Entry>>();
   for (const entry of entries) {
@@ -19,10 +19,10 @@ export function assertParity(entries: Entry[]): void {
       continue;
     }
     const keys = locales.map((l) => {
-      const { date, type, draft } = versions.get(l)!.data;
-      return `${date.toISOString()} ${type} ${draft}`;
+      const { date, type, draft, tags } = versions.get(l)!.data;
+      return `${date.toISOString()} ${type} ${draft} ${[...tags].sort()}`;
     });
-    if (new Set(keys).size > 1) problems.push(`"${slug}" has different date, type or draft between languages`);
+    if (new Set(keys).size > 1) problems.push(`"${slug}" has different date, type, tags or draft between languages`);
   }
   if (problems.length) throw new Error(`Bilingual check failed:\n${problems.join('\n')}`);
 }

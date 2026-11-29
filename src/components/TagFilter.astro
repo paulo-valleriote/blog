@@ -1,0 +1,48 @@
+---
+import { tagIds, tags, type Tag } from '../lib/tags';
+import { ui } from '../lib/ui';
+import type { Locale } from '../lib/parity';
+
+const { locale, used } = Astro.props as { locale: Locale; used: Tag[] };
+const t = ui[locale];
+---
+{/* Hidden until the script runs: without it the buttons would do nothing. */}
+<div class="filter" role="group" aria-label={t.filter} hidden>
+  <button type="button" data-tag="" aria-pressed="true">{t.all}</button>
+  {tagIds.filter((id) => used.includes(id)).map((id) => <button type="button" data-tag={id} aria-pressed="false">{tags[id][locale]}</button>)}
+</div>
+<p class="visually-hidden" role="status" data-label={t.shown}></p>
+<script>
+  const filter = document.querySelector<HTMLElement>('.filter');
+  if (filter) {
+    const buttons = [...filter.querySelectorAll('button')];
+    const rows = [...document.querySelectorAll<HTMLElement>('[data-tags]')];
+    const status = document.querySelector<HTMLElement>('[role="status"][data-label]')!;
+    const language = document.querySelector<HTMLAnchorElement>('.top .lang')!;
+    const languagePath = language.pathname;
+
+    /** Shows the rows carrying the tag; an empty or unknown tag shows them all. Returns the tag applied. */
+    const apply = (wanted: string) => {
+      const tag = buttons.some((b) => b.dataset.tag === wanted) ? wanted : '';
+      for (const b of buttons) b.setAttribute('aria-pressed', String(b.dataset.tag === tag));
+      for (const row of rows) row.hidden = tag !== '' && !row.dataset.tags!.split(' ').includes(tag);
+      // The other language opens with the same filter.
+      language.href = languagePath + (tag && `?tag=${tag}`);
+      return tag;
+    };
+
+    for (const button of buttons) {
+      button.addEventListener('click', () => {
+        const tag = apply(button.dataset.tag!);
+        const url = new URL(location.href);
+        if (tag) url.searchParams.set('tag', tag);
+        else url.searchParams.delete('tag');
+        history.replaceState(null, '', url);
+        status.textContent = `${status.dataset.label} ${rows.filter((r) => !r.hidden).length}`;
+      });
+    }
+
+    apply(new URL(location.href).searchParams.get('tag') ?? '');
+    filter.hidden = false;
+  }
+</script>
