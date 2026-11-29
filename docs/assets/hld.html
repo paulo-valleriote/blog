@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><link rel="stylesheet" href="base.css">
+<style>
+  .tile { position: absolute; width: 130px; height: 130px; display: flex; align-items: center; justify-content: center; border-radius: 6px; }
+  .icon { position: static; }
+  .icon path { stroke: currentColor; stroke-width: inherit; }
+  .name { position: absolute; width: 240px; text-align: center; }
+  .name b { display: block; font-size: 18px; letter-spacing: -.01em; }
+  .name span { display: block; font-size: 14px; color: var(--muted); margin-top: 3px; }
+</style></head><body>
+<div style="width:1200px;height:330px;position:relative">
+  <div class="abs" style="left:230px;top:16px;width:780px;height:300px;border:1px dashed #b9c0ca;border-radius:6px"></div>
+  <div class="abs" style="left:250px;top:32px;display:flex;align-items:center;gap:8px;font-size:13px;font-weight:700;letter-spacing:.08em;color:var(--muted)"><svg class="icon" viewBox="0 0 24 24" width="20" height="20" style="color:#5d6673" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="M2 9h20M6 6.5h.01M9 6.5h.01"/></svg>GITHUB</div>
+  <svg width="1200" height="330"><defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><polygon points="0,0 10,5 0,10" fill="#7b8594"/></marker></defs>
+    <path d="M165 145H297" marker-end="url(#a)"/><text x="196" y="133">git push</text>
+    <path d="M443 145H557" marker-end="url(#a)"/><text x="470" y="133">on main</text>
+    <path d="M703 145H817" marker-end="url(#a)"/><text x="736" y="133">deploy</text>
+    <path d="M1040 145H963" marker-end="url(#a)"/><text x="982" y="133">reads</text>
+  </svg>
+  <div class="tile" style="left:35px;top:80px;"><svg class="icon" viewBox="0 0 24 24" width="92" height="92" style="color:#4a5563" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="7" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg></div>
+  <div class="name" style="left:-20px;top:222px"><b>Me</b><span>write both languages</span></div>
+  <div class="tile" style="left:305px;top:80px;background:color-mix(in srgb,#b45309 10%,#fff);border:1px solid var(--border)"><svg class="icon" viewBox="0 0 24 24" width="64" height="64" style="color:#b45309" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8Z"/><path d="M14 2v6h6M8 13h8M8 17h6"/></svg></div>
+  <div class="name" style="left:250px;top:222px"><b>Repository</b><span>Markdown and MDX</span></div>
+  <div class="tile" style="left:565px;top:80px;background:color-mix(in srgb,#2557d6 10%,#fff);border:1px solid var(--border)"><svg class="icon" viewBox="0 0 24 24" width="64" height="64" style="color:#2557d6" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="m8 12 3 3 5-6"/></svg></div>
+  <div class="name" style="left:510px;top:222px"><b>Actions</b><span>tests and Astro build</span></div>
+  <div class="tile" style="left:825px;top:80px;background:color-mix(in srgb,#2f7d4f 10%,#fff);border:1px solid var(--border)"><svg class="icon" viewBox="0 0 24 24" width="64" height="64" style="color:#2f7d4f" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3 3 15 0 18M12 3c-3 3-3 15 0 18"/></svg></div>
+  <div class="name" style="left:770px;top:222px"><b>Pages</b><span>static files</span></div>
+  <div class="tile" style="left:1035px;top:80px;"><svg class="icon" viewBox="0 0 24 24" width="92" height="92" style="color:#4a5563" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="7" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg></div>
+  <div class="name" style="left:980px;top:222px"><b>Reader</b><span>English or pt-BR</span></div>
+</div>
+</body></html>
