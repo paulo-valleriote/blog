@@ -1,5 +1,5 @@
 ---
-title: "Parei de pedir para o agente lembrar das regras"
+title: "Regras devem ser respeitadas, não lembradas"
 description: "Agora a regra quebra o build: checks no lugar de prosa, o teste como contrato, contexto sob demanda e agentes em paralelo."
 date: 2026-11-19
 type: project
