@@ -1,3 +1,8 @@
+/* Stand-ins sized like Archivo, so text barely moves when the web font arrives. */
+@font-face { font-family: 'Archivo Fallback'; font-weight: 100 500; src: local('Arial'), local('ArialMT'), local('Liberation Sans'), local('Arimo'); size-adjust: 98.6%; ascent-override: 89.2%; descent-override: 21.3%; line-gap-override: 0%; }
+@font-face { font-family: 'Archivo Fallback'; font-weight: 501 900; src: local('Arial Bold'), local('Arial-BoldMT'), local('Liberation Sans Bold'), local('Arimo Bold'); size-adjust: 96.7%; ascent-override: 91%; descent-override: 21.7%; line-gap-override: 0%; }
+@font-face { font-family: 'Archivo Fallback Roboto'; font-weight: 100 500; src: local('Roboto'), local('Roboto-Regular'); size-adjust: 98.7%; ascent-override: 89.2%; descent-override: 21.3%; line-gap-override: 0%; }
+@font-face { font-family: 'Archivo Fallback Roboto'; font-weight: 501 900; src: local('Roboto Bold'), local('Roboto-Bold'); size-adjust: 103%; ascent-override: 85.4%; descent-override: 20.4%; line-gap-override: 0%; }
 :root {
   color-scheme: dark;
   --bg: #061516;
@@ -6,11 +11,13 @@
   --text: #f2ebe1;
   --muted: #cdc5b8;
   --line: rgba(242, 235, 225, 0.2);
-  --ghost: rgba(242, 235, 225, 0.42);
+  --ghost: rgba(242, 235, 225, 0.52);
+  --card-edge: rgba(242, 106, 46, 0.45);
+  --icon: #fff;
   --accent: #f26a2e;
   --accent-hover: #ff8a52;
   --accent-ink: #1c0d06;
-  --font: 'Archivo Variable', system-ui, sans-serif;
+  --font: 'Archivo Variable', 'Archivo Fallback', 'Archivo Fallback Roboto', system-ui, sans-serif;
   --gutter: clamp(1.25rem, 5vw, 4rem);
 }
 *, *::before, *::after { box-sizing: border-box; }
@@ -30,7 +37,7 @@ img { max-width: 100%; height: auto; }
 
 .top { display: flex; justify-content: space-between; align-items: flex-start; gap: 1rem; padding-block: 1.75rem; }
 .top ol { display: flex; flex-wrap: wrap; column-gap: 2rem; list-style: none; margin: 0; padding: 0; }
-.top a { display: inline-flex; align-items: center; min-height: 2.75rem; text-decoration: none; text-transform: uppercase; font-size: 0.8125rem; font-weight: 650; letter-spacing: 0.04em; }
+.top a { display: inline-flex; align-items: center; min-width: 2.75rem; min-height: 2.75rem; text-decoration: none; text-transform: uppercase; font-size: 0.8125rem; font-weight: 650; letter-spacing: 0.04em; }
 .top ol span { color: var(--ghost); margin-right: 0.6rem; font-variant-numeric: tabular-nums; }
 @media (max-width: 30rem) {
   .top { flex-direction: column-reverse; align-items: stretch; gap: 0; }
@@ -39,13 +46,36 @@ img { max-width: 100%; height: auto; }
   .top a { font-size: 0.75rem; letter-spacing: 0.02em; }
   .top ol span { display: none; }
 }
+/* Four links no longer share a line on the narrowest phones: two even rows beat one orphan. */
+@media (max-width: 21.49rem) { .top ol { display: grid; grid-template-columns: repeat(2, auto); } }
 .top .lang { color: var(--muted); text-decoration: underline; }
 .top .lang:hover { color: var(--accent-hover); }
 
 .hero { display: grid; align-items: center; gap: 2rem; min-height: min(70svh, 44rem); padding-block: 2rem 4rem; }
 @media (max-width: 59.99rem) { .hero { min-height: 0; padding-block: 3rem 4rem; } }
 @media (min-width: 60rem) { .hero.has-art { grid-template-columns: 1.15fr 0.85fr; } }
-.hero img { justify-self: center; width: auto; max-height: min(78svh, 46rem); }
+.art { position: relative; justify-self: center; width: min(100%, calc(min(78svh, 46rem) * 2 / 3)); --px: 0; --py: 0; }
+.stage { position: relative; aspect-ratio: 2 / 3; }
+.layer { position: absolute; }
+.layer img { display: block; width: 100%; }
+.subject { z-index: 1; }
+.item { z-index: 2; }
+/* The book sits behind the laptop when the two drift into each other. */
+.item.behind { z-index: 0; }
+.figure { position: relative; transform-origin: 50% 85%; transform: perspective(60rem) translate3d(calc(var(--px) * 6px), calc(var(--py) * 4px), 0) rotateY(calc(var(--px) * 7deg)) rotateX(calc(var(--py) * -4deg)) rotate(calc(var(--px) * 1.2deg)); }
+.figure canvas { position: absolute; pointer-events: none; }
+.has-depth .figure { transform: translate3d(calc(var(--px) * 5px), calc(var(--py) * 3px), 0) rotate(calc(var(--px) * 0.8deg)); }
+.has-depth .figure img { opacity: 0; }
+.drift { transform: translate3d(calc(var(--px) * var(--reach) * 1px), calc(var(--py) * var(--reach) * 1px), 0); }
+.live .item img { animation: float var(--time) ease-in-out var(--delay) infinite alternate; }
+.still .item img { animation-play-state: paused; }
+@keyframes float { from { transform: translateY(var(--lift)) rotate(calc(var(--turn) * -1)); } to { transform: translateY(calc(var(--lift) * -1)) rotate(var(--turn)); } }
+.motion-toggle { position: absolute; right: 0; bottom: 0; display: grid; place-items: center; width: 2.75rem; height: 2.75rem; padding: 0; border: 1px solid var(--line); border-radius: 6px; background: transparent; color: var(--muted); cursor: pointer; }
+.motion-toggle[hidden] { display: none; }
+.motion-toggle:hover { color: var(--accent-hover); border-color: var(--accent-hover); }
+.motion-toggle svg { width: 0.875rem; height: 0.875rem; fill: currentColor; }
+.motion-toggle .play, .motion-toggle.paused .pause { display: none; }
+.motion-toggle.paused .play { display: block; }
 .hero h1 { font-size: clamp(2.75rem, 14vw, 6rem); font-weight: 200; font-stretch: 105%; text-transform: uppercase; letter-spacing: -0.02em; line-height: 0.95; }
 .hero h1 span { display: block; animation: reveal 900ms cubic-bezier(0.16, 1, 0.3, 1) both; }
 .hero h1 span + span { animation-delay: 100ms; }
@@ -57,7 +87,7 @@ img { max-width: 100%; height: auto; }
 .intro a { text-decoration-color: var(--accent); }
 .actions { display: flex; flex-wrap: wrap; align-items: center; gap: 1rem 1.5rem; }
 .icons { display: flex; gap: 0.5rem; list-style: none; margin: 0; padding: 0; }
-.icons a { display: grid; place-items: center; width: 2.75rem; height: 2.75rem; border: 1px solid var(--line); border-radius: 6px; color: #fff; }
+.icons a { display: grid; place-items: center; width: 2.75rem; height: 2.75rem; border: 1px solid var(--line); border-radius: 6px; color: var(--icon); }
 .icons a:hover { color: var(--accent-hover); border-color: var(--accent-hover); }
 .icons svg { width: 1.25rem; height: 1.25rem; fill: currentColor; }
 .hero h1 .hello { color: var(--accent); font-size: clamp(1.5rem, 3vw, 2rem); font-weight: 400; text-transform: none; letter-spacing: 0; line-height: 1.6; }
@@ -69,6 +99,24 @@ a.button:hover { background: var(--accent-hover); color: var(--accent-ink); }
 .section-head span { color: var(--ghost); font-size: clamp(1.25rem, 3vw, 2rem); font-weight: 200; font-variant-numeric: tabular-nums; }
 .section h2 { font-size: clamp(1.875rem, 3.8vw, 2.75rem); font-weight: 250; text-transform: uppercase; overflow-wrap: break-word; }
 .section-body { min-width: 0; }
+/* Sections arrive with the scroll. In print, with reduced motion or without support they are simply there. */
+@media screen and (prefers-reduced-motion: no-preference) {
+  @supports (animation-timeline: view()) {
+    /* Longhands only: the minifier folds the timeline into the shorthand, which browsers reject.
+       Each distance is capped by the screen height, so short screens are not left reading faded text. */
+    .section-head, .section-body, .cards > li, #experience .rows > li { animation-name: reveal; animation-timing-function: linear; animation-fill-mode: both; animation-timeline: view(); animation-range: entry min(6rem, 15svh) entry min(12rem, 30svh); }
+    .section-body { animation-name: rise; animation-range: entry min(8rem, 15svh) entry min(22rem, 40svh); }
+    /* Projects and jobs arrive one at a time, so their section body stays put. */
+    .cards > li, #experience .rows > li { animation-name: rise; animation-range: entry min(4rem, 10svh) entry min(12rem, 30svh); }
+    :is(#projects, #experience) .section-body { animation-name: none; }
+    /* Side by side, the second card would otherwise arrive together with the first. */
+    @media (min-width: 60rem) { .cards > li:nth-child(2) { animation-range: entry min(8rem, 18svh) entry min(16rem, 40svh); } }
+    /* Beside its heading, the first job waits so the heading leads. */
+    @media (min-width: 60rem) { #experience .rows > li:first-child { animation-range: entry min(8rem, 18svh) entry min(16rem, 40svh); } }
+  }
+}
+/* Opacity finishes at the halfway point; the movement uses the whole range. */
+@keyframes rise { from { opacity: 0; translate: 0 min(6rem, 12svh); } 50% { opacity: 1; } }
 @media (min-width: 60rem) {
   .section { grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: 3rem; }
   .section-head { align-self: start; }
@@ -76,8 +124,8 @@ a.button:hover { background: var(--accent-hover); color: var(--accent-ink); }
   .cards { grid-template-columns: minmax(0, 2fr) minmax(0, 1fr); }
   .cards .featured { grid-row: span 2; }
 }
-.all { margin: 2rem 0 0; font-weight: 650; }
-.all a { text-decoration-color: var(--accent); }
+.all { margin: 1.25rem 0 0; font-weight: 650; }
+.all a { display: inline-flex; align-items: center; min-height: 2.75rem; text-decoration-color: var(--accent); }
 .post .rows h2 { font-size: 1.625rem; font-weight: 350; margin-bottom: 0.5rem; }
 .points { margin: 0; padding-left: 1.1rem; max-width: 65ch; color: var(--muted); }
 .points li + li { margin-top: 0.5rem; }
@@ -88,7 +136,7 @@ a.button:hover { background: var(--accent-hover); color: var(--accent-ink); }
 .cards, .rows { list-style: none; margin: 0; padding: 0; }
 .cards { display: grid; gap: 1rem; }
 .cards li { display: grid; min-width: 0; }
-.cards article { display: flex; flex-direction: column; overflow: hidden; background: linear-gradient(160deg, var(--raised), var(--band)); border: 1px solid rgba(242, 106, 46, 0.45); border-radius: 10px; }
+.cards article { display: flex; flex-direction: column; overflow: hidden; background: linear-gradient(160deg, var(--raised), var(--band)); border: 1px solid var(--card-edge); border-radius: 10px; }
 .cards article > div { display: flex; flex: 1; flex-direction: column; padding: 1.5rem; }
 .cards h3 { font-size: 1.375rem; font-weight: 600; margin-bottom: 0.75rem; }
 .cards .meta { margin-top: auto; }
@@ -97,13 +145,15 @@ a.button:hover { background: var(--accent-hover); color: var(--accent-ink); }
 .shot:hover img { transform: scale(1.02); }
 .shot:focus-visible { outline-offset: -4px; }
 .links { display: flex; gap: 1.5rem; margin: 0; }
-.links a { display: inline-flex; align-items: center; min-height: 2.75rem; font-weight: 650; text-decoration-color: var(--accent); }
+.links a { display: inline-flex; align-items: center; min-width: 2.75rem; min-height: 2.75rem; font-weight: 650; text-decoration-color: var(--accent); }
 .rows > li + li { border-top: 1px solid var(--line); }
 .rows article { position: relative; padding-block: 1.75rem; }
 .rows > li:first-child article { padding-top: 0; }
 .rows h3 { font-size: 1.625rem; font-weight: 350; margin-bottom: 0.5rem; }
-.rows h3 a { text-decoration: none; }
-.rows .linked:hover h3 { color: var(--accent-hover); }
+.rows :is(h2, h3) a { text-decoration: none; }
+/* The title link covers the whole row, so what lights up on hover is what can be clicked. */
+.rows .linked :is(h2, h3) a::after { content: ''; position: absolute; inset: 0; }
+.rows .linked:hover :is(h2, h3) { color: var(--accent-hover); }
 .rows article > p:last-child { margin: 0; color: var(--muted); max-width: 60ch; }
 .meta { display: flex; flex-wrap: wrap; gap: 0.25rem 1.25rem; font-size: 0.875rem; color: var(--muted); font-variant-numeric: tabular-nums; }
 .meta strong, .draft { color: var(--accent-hover); font-weight: 650; }
@@ -130,13 +180,31 @@ a.button:hover { background: var(--accent-hover); color: var(--accent-ink); }
 .prose details[open] summary { margin-bottom: 1.5rem; }
 .prose details:not([open]) .less, .prose details[open] .more { display: none; }
 .back { margin-top: 4rem; }
+.back a { display: inline-flex; align-items: center; min-height: 2.75rem; }
 
 .lost { min-height: 60svh; padding-block: 4rem; }
 .lost h1 { font-size: clamp(2.25rem, 7vw, 4rem); font-weight: 250; margin-bottom: 1.5rem; }
 .lost div { margin-top: 3rem; color: var(--muted); }
 
 footer.wrap { width: min(calc(100% - 2 * var(--gutter)), calc(76rem - 2 * var(--gutter))); padding-inline: 0; }
-footer { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 1rem; padding-block: 2.5rem; border-top: 1px solid var(--line); font-size: 0.875rem; color: var(--muted); }
-footer ul { display: flex; flex-wrap: wrap; gap: 0.5rem 1.5rem; list-style: none; margin: 0; padding: 0; }
+footer { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 0.5rem 1rem; padding-block: 1.75rem; border-top: 1px solid var(--line); font-size: 0.875rem; color: var(--muted); }
+footer ul { display: flex; flex-wrap: wrap; column-gap: 1.5rem; list-style: none; margin: 0; padding: 0; }
+footer a { display: inline-flex; align-items: center; min-width: 2.75rem; min-height: 2.75rem; }
 .prose > :first-child { margin-top: 0; }
 @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } .hero h1 span { animation: none; } * { transition: none !important; } }
+/* Paper: dark ink on white, whether or not the browser prints backgrounds. */
+@media print {
+  :root { color-scheme: light; --bg: #fff; --band: #fff; --raised: #fff; --text: #161210; --muted: #403a34; --line: rgba(22, 18, 16, 0.25); --ghost: #6b645d; --accent: #a83d0c; --accent-hover: #a83d0c; --icon: #161210; }
+  .button { background: none; border: 1px solid var(--accent); color: var(--text); }
+  .prose pre, .prose pre span { color: var(--text) !important; }
+  .prose pre, .prose pre code { white-space: pre-wrap !important; overflow-wrap: anywhere; }
+  /* Block flow, so a heading stays on the same page as what it introduces. */
+  .section { display: block; }
+  .section-head { break-after: avoid; margin-bottom: 2rem; }
+  .cards article, .rows article { break-inside: avoid; }
+  .hero { display: block; min-height: 0; padding-block: 1rem 2rem; }
+  .art { width: 14rem; margin: 2rem auto 0; break-inside: avoid; }
+  /* The depth canvas does not print, so paper gets the plain figure back. */
+  .figure canvas, .motion-toggle { display: none !important; }
+  .has-depth .figure img { opacity: 1; }
+}

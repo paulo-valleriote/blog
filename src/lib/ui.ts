@@ -11,6 +11,7 @@ export const ui = {
     skip: 'Skip to content', switchTo: 'Português', switchLang: 'pt-BR', nav: 'Sections', contact: 'Contact',
     notFound: 'Page not found', notFoundText: 'This address does not exist or has moved.', goHome: 'Go to the home page',
     description: 'Paulo Valleriote on the projects they build and the technical subjects behind them.',
+    pauseMotion: 'Pause the illustration motion', playMotion: 'Resume the illustration motion',
     illustrationAlt: '3D illustration of a developer sitting cross-legged with a laptop, with a floating terminal prompt, coffee mug, twenty-sided die and book.',
   },
   'pt-br': {
@@ -23,6 +24,7 @@ export const ui = {
     skip: 'Pular para o conteúdo', switchTo: 'English', switchLang: 'en', nav: 'Seções', contact: 'Contato',
     notFound: 'Página não encontrada', notFoundText: 'Este endereço não existe ou mudou.', goHome: 'Ir para a página inicial',
     description: 'Paulo Valleriote sobre os projetos que constrói e os assuntos técnicos por trás deles.',
+    pauseMotion: 'Pausar o movimento da ilustração', playMotion: 'Retomar o movimento da ilustração',
     illustrationAlt: 'Ilustração 3D de uma pessoa programadora sentada de pernas cruzadas com um notebook, com um prompt de terminal, uma caneca de café, um dado de vinte faces e um livro flutuando ao redor.',
   },
 } as const satisfies Record<Locale, Record<string, string>>;

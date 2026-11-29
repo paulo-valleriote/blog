@@ -1,0 +1,387 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-11-29T16:32:21+00:00",
+  "title": "Design System: Paulo Valleriote",
+  "extensions": {
+    "colorMeta": {
+      "teal-abissal": {
+        "role": "neutral",
+        "displayName": "Teal Abissal",
+        "canonical": "#061516",
+        "tonalRamp": [
+          "oklch(15% 0.009 201)",
+          "oklch(26% 0.012 201)",
+          "oklch(38% 0.015 201)",
+          "oklch(49% 0.018 201)",
+          "oklch(61% 0.021 201)",
+          "oklch(72% 0.018 201)",
+          "oklch(84% 0.015 201)",
+          "oklch(95% 0.012 201)"
+        ]
+      },
+      "teal-faixa": {
+        "role": "neutral",
+        "displayName": "Teal Faixa",
+        "canonical": "#0A1B1D",
+        "tonalRamp": [
+          "oklch(15% 0.010 205)",
+          "oklch(26% 0.013 205)",
+          "oklch(38% 0.016 205)",
+          "oklch(49% 0.020 205)",
+          "oklch(61% 0.023 205)",
+          "oklch(72% 0.019 205)",
+          "oklch(84% 0.016 205)",
+          "oklch(95% 0.013 205)"
+        ]
+      },
+      "teal-elevado": {
+        "role": "neutral",
+        "displayName": "Teal Elevado",
+        "canonical": "#0F2A2C",
+        "tonalRamp": [
+          "oklch(15% 0.014 202)",
+          "oklch(26% 0.019 202)",
+          "oklch(38% 0.023 202)",
+          "oklch(49% 0.028 202)",
+          "oklch(61% 0.033 202)",
+          "oklch(72% 0.028 202)",
+          "oklch(84% 0.023 202)",
+          "oklch(95% 0.018 202)"
+        ]
+      },
+      "osso": {
+        "role": "neutral",
+        "displayName": "Osso",
+        "canonical": "#F2EBE1",
+        "tonalRamp": [
+          "oklch(15% 0.006 77)",
+          "oklch(26% 0.009 77)",
+          "oklch(38% 0.011 77)",
+          "oklch(49% 0.013 77)",
+          "oklch(61% 0.015 77)",
+          "oklch(72% 0.013 77)",
+          "oklch(84% 0.011 77)",
+          "oklch(95% 0.008 77)"
+        ]
+      },
+      "osso-apagado": {
+        "role": "neutral",
+        "displayName": "Osso Apagado",
+        "canonical": "#CDC5B8",
+        "tonalRamp": [
+          "oklch(15% 0.008 80)",
+          "oklch(26% 0.011 80)",
+          "oklch(38% 0.014 80)",
+          "oklch(49% 0.017 80)",
+          "oklch(61% 0.020 80)",
+          "oklch(72% 0.017 80)",
+          "oklch(84% 0.014 80)",
+          "oklch(95% 0.011 80)"
+        ]
+      },
+      "osso-linha": {
+        "role": "neutral",
+        "displayName": "Osso Linha",
+        "canonical": "rgba(242, 235, 225, 0.2)",
+        "tonalRamp": [
+          "oklch(15% 0.006 77)",
+          "oklch(26% 0.009 77)",
+          "oklch(38% 0.011 77)",
+          "oklch(49% 0.013 77)",
+          "oklch(61% 0.015 77)",
+          "oklch(72% 0.013 77)",
+          "oklch(84% 0.011 77)",
+          "oklch(95% 0.008 77)"
+        ]
+      },
+      "osso-fantasma": {
+        "role": "neutral",
+        "displayName": "Osso Fantasma",
+        "canonical": "rgba(242, 235, 225, 0.52)",
+        "tonalRamp": [
+          "oklch(15% 0.006 77)",
+          "oklch(26% 0.009 77)",
+          "oklch(38% 0.011 77)",
+          "oklch(49% 0.013 77)",
+          "oklch(61% 0.015 77)",
+          "oklch(72% 0.013 77)",
+          "oklch(84% 0.011 77)",
+          "oklch(95% 0.008 77)"
+        ]
+      },
+      "laranja-lava": {
+        "role": "primary",
+        "displayName": "Laranja Lava",
+        "canonical": "#F26A2E",
+        "tonalRamp": [
+          "oklch(15% 0.076 42)",
+          "oklch(26% 0.103 42)",
+          "oklch(38% 0.130 42)",
+          "oklch(49% 0.157 42)",
+          "oklch(61% 0.180 42)",
+          "oklch(72% 0.153 42)",
+          "oklch(84% 0.126 42)",
+          "oklch(95% 0.099 42)"
+        ]
+      },
+      "laranja-lava-claro": {
+        "role": "primary",
+        "displayName": "Laranja Lava Claro",
+        "canonical": "#FF8A52",
+        "tonalRamp": [
+          "oklch(15% 0.066 45)",
+          "oklch(26% 0.089 45)",
+          "oklch(38% 0.113 45)",
+          "oklch(49% 0.137 45)",
+          "oklch(61% 0.157 45)",
+          "oklch(72% 0.134 45)",
+          "oklch(84% 0.110 45)",
+          "oklch(95% 0.086 45)"
+        ]
+      },
+      "tinta-sobre-lava": {
+        "role": "primary",
+        "displayName": "Tinta sobre Lava",
+        "canonical": "#1C0D06",
+        "tonalRamp": [
+          "oklch(15% 0.012 47)",
+          "oklch(26% 0.017 47)",
+          "oklch(38% 0.021 47)",
+          "oklch(49% 0.026 47)",
+          "oklch(61% 0.029 47)",
+          "oklch(72% 0.025 47)",
+          "oklch(84% 0.021 47)",
+          "oklch(95% 0.016 47)"
+        ]
+      },
+      "borda-brasa": {
+        "role": "primary",
+        "displayName": "Borda Brasa",
+        "canonical": "rgba(242, 106, 46, 0.45)",
+        "tonalRamp": [
+          "oklch(15% 0.076 42)",
+          "oklch(26% 0.103 42)",
+          "oklch(38% 0.130 42)",
+          "oklch(49% 0.157 42)",
+          "oklch(61% 0.180 42)",
+          "oklch(72% 0.153 42)",
+          "oklch(84% 0.126 42)",
+          "oklch(95% 0.099 42)"
+        ]
+      },
+      "branco-icone": {
+        "role": "neutral",
+        "displayName": "Branco de Ícone",
+        "canonical": "#FFFFFF",
+        "tonalRamp": [
+          "oklch(15% 0.000 0)",
+          "oklch(26% 0.000 0)",
+          "oklch(38% 0.000 0)",
+          "oklch(49% 0.000 0)",
+          "oklch(61% 0.000 0)",
+          "oklch(72% 0.000 0)",
+          "oklch(84% 0.000 0)",
+          "oklch(95% 0.000 0)"
+        ]
+      }
+    },
+    "typographyMeta": {
+      "display": {
+        "displayName": "Display",
+        "purpose": "Nome no hero."
+      },
+      "headline": {
+        "displayName": "Headline",
+        "purpose": "Títulos de seção."
+      },
+      "title": {
+        "displayName": "Title",
+        "purpose": "Artigos e experiências."
+      },
+      "card-title": {
+        "displayName": "Card title",
+        "purpose": "Projetos."
+      },
+      "body": {
+        "displayName": "Body",
+        "purpose": "Texto da interface."
+      },
+      "reading": {
+        "displayName": "Reading",
+        "purpose": "Corpo dos posts."
+      },
+      "label": {
+        "displayName": "Label",
+        "purpose": "Menu."
+      },
+      "intro": {
+        "displayName": "Intro",
+        "purpose": "Frase de apresentação do hero."
+      },
+      "greeting": {
+        "displayName": "Greeting",
+        "purpose": "Saudação do hero."
+      },
+      "section-number": {
+        "displayName": "Section number",
+        "purpose": "Número decorativo da seção."
+      },
+      "page-title": {
+        "displayName": "Page title",
+        "purpose": "Título de post, lista e 404."
+      },
+      "lede": {
+        "displayName": "Lede",
+        "purpose": "Descrição em destaque."
+      },
+      "action": {
+        "displayName": "Action",
+        "purpose": "Botões e resumo expansível."
+      },
+      "meta": {
+        "displayName": "Meta",
+        "purpose": "Metadados, rodapé e código."
+      },
+      "label-small": {
+        "displayName": "Label small",
+        "purpose": "Menu em telas estreitas."
+      }
+    },
+    "shadows": [],
+    "motion": [
+      {
+        "name": "ease-arrival",
+        "value": "cubic-bezier(0.16, 1, 0.3, 1)",
+        "purpose": "Entrada do nome e zoom das capturas."
+      },
+      {
+        "name": "hero-reveal",
+        "value": "900ms, 100ms entre linhas",
+        "purpose": "Entrada única do nome."
+      },
+      {
+        "name": "scroll-rise",
+        "value": "min(6rem, 12svh), opacidade completa em 50%",
+        "purpose": "Chegada de conteúdo ligada ao scroll."
+      },
+      {
+        "name": "scroll-range-section",
+        "value": "entry min(8rem, 15svh) -> entry min(22rem, 40svh)",
+        "purpose": "Corpo das seções."
+      },
+      {
+        "name": "scroll-range-item",
+        "value": "entry min(4rem, 10svh) -> entry min(12rem, 30svh)",
+        "purpose": "Cards e experiências."
+      },
+      {
+        "name": "shot-hover",
+        "value": "400ms, scale 1.02",
+        "purpose": "Captura de projeto."
+      }
+    ],
+    "breakpoints": [
+      {
+        "name": "narrow",
+        "value": "21.5rem"
+      },
+      {
+        "name": "phone",
+        "value": "30rem"
+      },
+      {
+        "name": "desktop",
+        "value": "60rem"
+      }
+    ]
+  },
+  "components": [
+    {
+      "name": "Botão principal",
+      "kind": "button",
+      "refersTo": "button-primary",
+      "description": "A única ação preenchida de uma tela.",
+      "html": "<a href=\"#\" class=\"ds-btn\">Read the articles</a>",
+      "css": ".ds-btn { font-family: var(--font); display: inline-flex; align-items: center; min-height: 2.75rem; padding: 0 1.25rem; border-radius: 6px; background: var(--accent); color: var(--accent-ink); font-weight: 650; font-size: 0.9375rem; text-decoration: none; } .ds-btn:hover { background: var(--accent-hover); } .ds-btn:focus-visible { outline: 2px solid var(--accent-hover); outline-offset: 4px; }"
+    },
+    {
+      "name": "Botão de ícone",
+      "kind": "button",
+      "refersTo": "button-icon",
+      "description": "Ícone com borda, para redes e controles.",
+      "html": "<a href=\"#\" class=\"ds-icon\" aria-label=\"Seguir\"><svg viewBox=\"0 0 24 24\" width=\"20\" height=\"20\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" aria-hidden=\"true\"><path d=\"M5 12h14M13 6l6 6-6 6\"/></svg></a>",
+      "css": ".ds-icon { display: grid; place-items: center; width: 2.75rem; height: 2.75rem; border: 1px solid var(--line); border-radius: 6px; color: #fff; } .ds-icon:hover { color: var(--accent-hover); border-color: var(--accent-hover); } .ds-icon:focus-visible { outline: 2px solid var(--accent-hover); outline-offset: 4px; }"
+    },
+    {
+      "name": "Card de projeto",
+      "kind": "card",
+      "refersTo": "card-project",
+      "description": "Projeto com título, texto, tecnologia e links.",
+      "html": "<article class=\"ds-card\"><h3>Legnaris</h3><p>A living fifth-edition character sheet.</p><a href=\"#\">Visit</a></article>",
+      "css": ".ds-card { font-family: var(--font); color: var(--text); padding: 1.5rem; background: linear-gradient(160deg, var(--raised), var(--band)); border: 1px solid rgba(242, 106, 46, 0.45); border-radius: 10px; } .ds-card h3 { margin: 0 0 0.75rem; font-size: 1.375rem; font-weight: 600; } .ds-card a { display: inline-flex; align-items: center; min-height: 2.75rem; color: inherit; font-weight: 650; text-decoration-color: var(--accent); } .ds-card a:hover { color: var(--accent-hover); }"
+    },
+    {
+      "name": "Menu numerado",
+      "kind": "nav",
+      "description": "Navegação do topo; os números seguem as seções.",
+      "html": "<nav class=\"ds-nav\"><a href=\"#\"><span>01</span>About</a><a href=\"#\"><span>02</span>Projects</a></nav>",
+      "css": ".ds-nav { font-family: var(--font); display: flex; gap: 2rem; } .ds-nav a { display: inline-flex; align-items: center; min-height: 2.75rem; color: var(--text); text-decoration: none; text-transform: uppercase; font-size: 0.8125rem; font-weight: 650; letter-spacing: 0.04em; } .ds-nav span { margin-right: 0.6rem; color: var(--ghost); } .ds-nav a:hover { color: var(--accent-hover); }"
+    },
+    {
+      "name": "Cabeçalho de seção",
+      "kind": "custom",
+      "description": "Número fantasma e título em maiúsculas.",
+      "html": "<div class=\"ds-head\"><span>01.</span><h2>About</h2></div>",
+      "css": ".ds-head { font-family: var(--font); display: flex; align-items: baseline; gap: 1rem; color: var(--text); } .ds-head span { color: var(--ghost); font-size: 2rem; font-weight: 200; } .ds-head h2 { margin: 0; font-size: 2.75rem; font-weight: 250; text-transform: uppercase; }"
+    },
+    {
+      "name": "Linha de artigo",
+      "kind": "custom",
+      "description": "Item de lista sem caixa, separado por linha.",
+      "html": "<article class=\"ds-row\"><h3><a href=\"#\">I stopped asking the agent to remember the rules</a></h3><p>Project · November 19, 2026</p></article>",
+      "css": ".ds-row { position: relative; font-family: var(--font); color: var(--text); padding-block: 1.75rem; border-bottom: 1px solid var(--line); } .ds-row h3 { margin: 0 0 0.5rem; font-size: 1.625rem; font-weight: 350; } .ds-row a { color: inherit; text-decoration: none; } .ds-row:hover h3 { color: var(--accent-hover); } .ds-row p { margin: 0; color: var(--muted); font-size: 0.875rem; } .ds-row h3 a::after { content: ''; position: absolute; inset: 0; }"
+    }
+  ],
+  "narrative": {
+    "northStar": "O Caderno de Bastidores",
+    "overview": "Um caderno escuro onde cada seção é um capítulo numerado e o texto é a matéria principal. O tom é pessoal e sóbrio: primeira pessoa, hierarquia clara e muito respiro. O nome em maiúsculas leves abre a página; a ilustração 3D é a única peça com volume.\n\nO sistema recusa o portfólio de freelancer com grade de skills e formulário. A cor vem do Legnaris, projeto do autor: um teal quase preto, um texto cor de osso e um laranja lava reservado ao que o leitor pode acionar ou que marca a identidade.",
+    "keyCharacteristics": [
+      "Tema escuro único na tela; a impressão usa tinta escura sobre papel branco.",
+      "Uma só família, Archivo, variando peso e tamanho.",
+      "Seções numeradas de 01 a 04, separadas por linhas finas.",
+      "Um acento quente sobre neutros frios e osso.",
+      "Movimento ligado ao scroll, sempre dispensável para ler."
+    ],
+    "rules": [
+      {
+        "name": "A Regra da Brasa",
+        "body": "O laranja marca ação, foco ou identidade. Não preenche fundos de seção nem colore texto corrido.",
+        "section": "colors"
+      },
+      {
+        "name": "A Regra de Uma Família",
+        "body": "Hierarquia se resolve com peso, tamanho e caixa da Archivo.",
+        "section": "typography"
+      },
+      {
+        "name": "A Regra da Sombra com Origem",
+        "body": "Uma sombra tem deslocamento e desfoque suave. Halo colorido sem deslocamento é decoração e não entra.",
+        "section": "elevation"
+      }
+    ],
+    "dos": [
+      "Do usar os tokens de `:root`; a paleta de impressão depende deles.",
+      "Do manter o conteúdo visível por padrão; animação é acréscimo.",
+      "Do separar conteúdo com linhas finas e respiro antes de criar um card.",
+      "Do dar a todo controle isolado pelo menos 2.75rem de alvo e foco visível.",
+      "Do escrever as animações de scroll com propriedades separadas; o minificador quebra o atalho com `animation-timeline`."
+    ],
+    "donts": [
+      "Don't montar o portfólio de freelancer com grade de skills e formulário.",
+      "Don't introduzir uma segunda família tipográfica de destaque.",
+      "Don't usar `osso-fantasma` em texto que o leitor precisa ler.",
+      "Don't animar a seção inteira e seus itens ao mesmo tempo.",
+      "Don't usar halo colorido como sombra."
+    ]
+  }
+}
