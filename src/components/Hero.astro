@@ -19,10 +19,10 @@ const place = (src: ImageMetadata, x: number, y: number) =>
 
 // reach: pixels travelled toward the pointer. lift, turn and time shape the idle float.
 const items = [
-  { src: die, x: 135, y: 366, reach: 22, lift: 10, turn: 4, time: 5.6, delay: -1.2 },
-  { src: mug, x: 70, y: 605, reach: 17, lift: 8, turn: 2.5, time: 6.8, delay: -3.9 },
-  { src: prompt, x: 766, y: 414, reach: 26, lift: 9, turn: 3, time: 6.2, delay: -2.5 },
-  { src: book, x: 804, y: 683, reach: 14, lift: 7, turn: 3, time: 7.6, delay: -5.1 },
+  { name: 'die', src: die, x: 135, y: 366, reach: 22, lift: 10, turn: 4, time: 5.6, delay: -1.2 },
+  { name: 'mug', src: mug, x: 70, y: 605, reach: 17, lift: 8, turn: 2.5, time: 6.8, delay: -3.9 },
+  { name: 'prompt', src: prompt, x: 766, y: 414, reach: 26, lift: 9, turn: 3, time: 6.2, delay: -2.5 },
+  { name: 'book', src: book, x: 804, y: 683, reach: 14, lift: 7, turn: 3, time: 7.6, delay: -5.1 },
 ];
 
 // Optional depth map on the same canvas: when the file exists, the figure also turns in WebGL.
@@ -39,7 +39,7 @@ const depth = depthMap && (await getImage({ src: depthMap, width: 512, format: '
       </div>
     </div>
     {items.map((i) => (
-      <div class:list={['layer', 'item', { behind: i.src === book }]} style={`${place(i.src, i.x, i.y)};--reach:${i.reach};--lift:${i.lift}px;--turn:${i.turn}deg;--time:${i.time}s;--delay:${i.delay}s`}>
+      <div class:list={['layer', 'item', { behind: i.src === book }]} data-prop={i.name} style={`${place(i.src, i.x, i.y)};--reach:${i.reach};--lift:${i.lift}px;--turn:${i.turn}deg;--time:${i.time}s;--delay:${i.delay}s`}>
         <div class="drift">
           <Image src={i.src} alt="" widths={[Math.round(i.src.width * 0.6), i.src.width]} sizes="(min-width: 60rem) 8vw, 18vw" loading="eager" />
         </div>

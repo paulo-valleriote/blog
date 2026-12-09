@@ -4,15 +4,15 @@ import { Image } from 'astro:assets';
 import Hero from './Hero.astro';
 import Base from '../layouts/Base.astro';
 import Section from './Section.astro';
-import ArticleList from './ArticleList.astro';
-import { getPosts } from '../lib/posts';
-import { ui } from '../lib/ui';
+import { getPosts, slugOf, minutesOf } from '../lib/posts';
+import { ui, formatDate } from '../lib/ui';
 import { experience, projects, socials } from '../lib/profile';
 import type { Locale } from '../lib/parity';
 
 const { locale } = Astro.props as { locale: Locale };
 const t = ui[locale];
 const posts = await getPosts(locale);
+const [featured, ...shelf] = projects[locale];
 
 const about = await getEntry('about', locale);
 if (!about) throw new Error(`Missing src/content/about/${locale}.md`);
@@ -20,63 +20,112 @@ const showAbout = import.meta.env.DEV || !about.data.draft;
 const { Content: About } = await render(about);
 ---
 <Base locale={locale}>
-  <div class="hero has-art">
-    <div>
-      <h1><span class="hello">{t.hello}</span> <span>Paulo</span> <span>Valleriote</span></h1>
-      <p class="intro">{t.now} <a href={locale === 'en' ? 'https://www.pismo.io/' : 'https://www.pismo.io/pt/'} target="_blank" rel="noopener">Pismo (Visa)</a>{t.nowEnd}</p>
-      <div class="actions">
-        <a class="button" href="#articles">{t.cta}</a>
-        <ul class="icons" aria-label={t.contact}>
-          {socials.map((s) => (
-            <li>
-              <a href={s.href} target="_blank" rel="noopener" aria-label={s.label} title={s.label}>
-                <svg viewBox={`0 0 ${s.icon[0]} ${s.icon[1]}`} aria-hidden="true"><path d={s.icon[4] as string} /></svg>
-              </a>
+  <div class="home">
+    <div class="hero">
+      <h1><span>Paulo</span> <span>Valleriote</span></h1>
+      <p class="intro">{t.now} <a href={locale === 'en' ? 'https://www.pismo.io/' : 'https://www.pismo.io/pt/'} target="_blank" rel="noopener">Pismo (Visa)</a>{t.nowEnd} <span class="proof">{t.proof}</span></p>
+      <ul class="icons" aria-label={t.contact}>
+        {socials.map((s) => (
+          <li>
+            <a href={s.href} target="_blank" rel="noopener" aria-label={s.label} title={s.label}>
+              <svg viewBox={`0 0 ${s.icon[0]} ${s.icon[1]}`} aria-hidden="true"><path d={s.icon[4] as string} /></svg>
+            </a>
+          </li>
+        ))}
+      </ul>
+      <div class="hero-art"><Hero locale={locale} /></div>
+    </div>
+
+    <div class="wall">
+      <section id="projects" class="shelf" aria-labelledby="projects-title">
+        <h2 id="projects-title" class="shelf-title">{t.projectsTitle}</h2>
+        {featured && (
+          <article class="crate">
+            <div class="lid" aria-hidden="true"></div>
+            <div class="inside">
+              {featured.image && (
+                <a class="shot" href={featured.links[0]!.href} target="_blank" rel="noopener" tabindex="-1">
+                  <Image src={featured.image.src} alt={featured.image.alt} widths={[480, 720, 1080]} sizes="(min-width: 60rem) 34rem, 90vw" loading="eager" />
+                </a>
+              )}
+              <div class="label">
+                <h3>{featured.title}</h3>
+                <p>{featured.text}</p>
+                <p class="meta">{featured.meta}</p>
+                <p class="links">{featured.links.map((l) => <a href={l.href} target="_blank" rel="noopener" aria-label={`${l.label}: ${featured.title}`}>{l.label}</a>)}</p>
+              </div>
+            </div>
+          </article>
+        )}
+        {/* Runs while parsing, so the lid waits shut before the first paint instead of flashing open. */}
+        <script is:inline>document.querySelector('.crate')?.classList.add('lid-armed');</script>
+        <ul class="boxes">
+          {shelf.map((p) => (
+            <li class="box project">
+              <div class="tag">
+                <h3><a href={p.links[0]!.href} target="_blank" rel="noopener">{p.title}</a></h3>
+                <p>{p.text}</p>
+              </div>
+              <p class="run">{p.meta}</p>
             </li>
           ))}
         </ul>
-      </div>
+      </section>
+
+      <section id="articles" class="shelf" aria-labelledby="articles-title">
+        <h2 id="articles-title" class="shelf-title">{t.articles}</h2>
+        {posts.length === 0 ? <p class="empty">{t.noArticles}</p> : (
+          <ul class="boxes">
+            {posts.slice(0, 4).map((p) => (
+              <li class="box article">
+                <div class="tag">
+                  <h3><a href={`${t.home}posts/${slugOf(p.id)}/`}>{p.data.title}</a></h3>
+                  <p class="meta">{p.data.draft && <strong>{t.draft}</strong>}<span>{t[p.data.type]}</span><time datetime={p.data.date.toISOString()}>{formatDate(p.data.date, locale)}</time></p>
+                </div>
+                <p class="run"><strong>{minutesOf(p.body)}</strong> {t.minutes}</p>
+              </li>
+            ))}
+          </ul>
+        )}
+        <p class="all"><a href={`${t.home}articles/`}>{t.allArticles}</a></p>
+      </section>
     </div>
-    <Hero locale={locale} />
   </div>
 
-  <Section id="about" number="01" title={t.about}>
+  <Section id="about" title={t.about}>
     {showAbout
       ? <div class="prose">{about.data.draft && <p class="draft">{t.draft}</p>}<About /></div>
       : <p class="lede">{t.description}</p>}
   </Section>
 
-  <Section id="projects" number="02" title={t.projectsTitle} wide>
-    <ul class="cards">
-      {projects[locale].map((p, i) => (
-        <li class:list={{ featured: i === 0 }}>
-          <article>
-            {p.image && (
-              <a class="shot" href={p.links[0]!.href} target="_blank" rel="noopener">
-                <Image src={p.image.src} alt={p.image.alt} widths={[480, 960, 1440]} sizes={i === 0 ? '(min-width: 60rem) 48rem, 90vw' : '(min-width: 60rem) 24rem, 90vw'} />
-              </a>
-            )}
-            <div>
-              <h3>{p.title}</h3>
-              <p>{p.text}</p>
-              <p class="meta">{p.meta}</p>
-              {p.links.length > 0 && <p class="links">{p.links.map((l) => <a href={l.href} target="_blank" rel="noopener" aria-label={`${l.label}: ${p.title}`}>{l.label}</a>)}</p>}
+  <Section id="experience" title={t.experience}>
+    <ul class="boxes jobs">
+      {experience[locale].map((e) => {
+        const [role, dates] = e.meta.split(' · ');
+        return (
+          <li class="box job">
+            <div class="tag">
+              <h3>{e.title}</h3>
+              <p class="meta">{role}</p>
+              <ul class="points">{e.points.map((p) => <li>{p}</li>)}</ul>
             </div>
-          </article>
-        </li>
-      ))}
-    </ul>
-  </Section>
-
-  <Section id="articles" number="03" title={t.articles}>
-    <ArticleList locale={locale} posts={posts.slice(0, 3)} />
-    <p class="all"><a href={`${t.home}articles/`}>{t.allArticles}</a></p>
-  </Section>
-  <Section id="experience" number="04" title={t.experience}>
-    <ul class="rows">
-      {experience[locale].map((e) => (
-        <li><article><h3>{e.title}</h3><p class="meta">{e.meta}</p><ul class="points">{e.points.map((p) => <li>{p}</li>)}</ul></article></li>
-      ))}
+            <p class="run">{dates}</p>
+          </li>
+        );
+      })}
     </ul>
   </Section>
 </Base>
+
+<script>
+  // The lid opens the first time the open box is on screen, whether it starts there or is scrolled to.
+  const crate = document.querySelector<HTMLElement>('.crate');
+  if (crate) {
+    const watch = new IntersectionObserver(([entry]) => {
+      if (!entry?.isIntersecting) return;
+      crate.classList.add('is-open');
+      watch.disconnect();
+    }, { threshold: 0.35 });
+    watch.observe(crate);
+  }
+</script>

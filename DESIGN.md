@@ -1,42 +1,65 @@
 ---
 name: Paulo Valleriote
-description: Blog-portfólio escuro e tipográfico, com a paleta do Legnaris.
+description: Blog-portfólio escuro em que o trabalho fica guardado em caixas etiquetadas, com a paleta do Legnaris.
 colors:
   teal-abissal: "#061516"
   teal-faixa: "#0A1B1D"
   teal-elevado: "#0F2A2C"
+  tampa-teal: "#1D4245"
   osso: "#F2EBE1"
   osso-apagado: "#CDC5B8"
   osso-linha: "rgba(242, 235, 225, 0.2)"
   osso-fantasma: "rgba(242, 235, 225, 0.52)"
   laranja-lava: "#F26A2E"
   laranja-lava-claro: "#FF8A52"
+  tampa-lava: "#C94E18"
   tinta-sobre-lava: "#1C0D06"
-  borda-brasa: "rgba(242, 106, 46, 0.45)"
+  fio-sobre-lava: "rgba(28, 13, 6, 0.3)"
   branco-icone: "#FFFFFF"
 typography:
   display:
     fontFamily: "'Archivo Variable', 'Archivo Fallback', 'Archivo Fallback Roboto', system-ui, sans-serif"
-    fontSize: "clamp(2.75rem, 8.5vw, 6rem)"
-    fontWeight: 200
-    lineHeight: 0.95
-    letterSpacing: "-0.02em"
-    fontVariation: "'wdth' 105"
+    fontSize: "clamp(3.25rem, 16vw, 5.5rem)"
+    fontWeight: 900
+    lineHeight: 0.86
+    letterSpacing: "-0.005em"
+    fontVariation: "'wdth' 62"
+  crate-title:
+    fontFamily: "'Archivo Variable', system-ui, sans-serif"
+    fontSize: "clamp(2.5rem, 9vw, 3.5rem)"
+    fontWeight: 900
+    lineHeight: 0.9
+    fontVariation: "'wdth' 62"
   headline:
     fontFamily: "'Archivo Variable', system-ui, sans-serif"
-    fontSize: "clamp(1.875rem, 3.8vw, 2.75rem)"
-    fontWeight: 250
-    lineHeight: 1.15
+    fontSize: "clamp(1.75rem, 3.5vw, 2.25rem)"
+    fontWeight: 800
+    lineHeight: 1
+    letterSpacing: "0.01em"
+    fontVariation: "'wdth' 62"
+  box-label:
+    fontFamily: "'Archivo Variable', system-ui, sans-serif"
+    fontSize: "1.3125rem"
+    fontWeight: 700
+    lineHeight: 1.08
+    letterSpacing: "0.005em"
+    fontVariation: "'wdth' 75"
   title:
     fontFamily: "'Archivo Variable', system-ui, sans-serif"
     fontSize: "1.625rem"
     fontWeight: 350
     lineHeight: 1.15
-  card-title:
+  page-title:
     fontFamily: "'Archivo Variable', system-ui, sans-serif"
-    fontSize: "1.375rem"
-    fontWeight: 600
+    fontSize: "clamp(2.25rem, 7vw, 4rem)"
+    fontWeight: 250
     lineHeight: 1.15
+    letterSpacing: "-0.015em"
+  intro:
+    fontFamily: "'Archivo Variable', system-ui, sans-serif"
+    fontSize: "clamp(1.125rem, 2vw, 1.25rem)"
+    fontWeight: 400
+    lineHeight: 1.55
   body:
     fontFamily: "'Archivo Variable', system-ui, sans-serif"
     fontSize: "1.0625rem"
@@ -47,27 +70,21 @@ typography:
     fontSize: "1.125rem"
     fontWeight: 400
     lineHeight: 1.75
-  label:
+  box-text:
+    fontFamily: "'Archivo Variable', system-ui, sans-serif"
+    fontSize: "0.9375rem"
+    fontWeight: 400
+    lineHeight: 1.45
+  run:
     fontFamily: "'Archivo Variable', system-ui, sans-serif"
     fontSize: "0.8125rem"
-    fontWeight: 650
-    letterSpacing: "0.04em"
-  intro:
-    fontFamily: "'Archivo Variable', system-ui, sans-serif"
-    fontSize: "clamp(1.25rem, 2.4vw, 1.5rem)"
     fontWeight: 400
-  greeting:
+    lineHeight: 1.35
+  run-number:
     fontFamily: "'Archivo Variable', system-ui, sans-serif"
-    fontSize: "clamp(1.5rem, 3vw, 2rem)"
-    fontWeight: 400
-  section-number:
-    fontFamily: "'Archivo Variable', system-ui, sans-serif"
-    fontSize: "clamp(1.25rem, 3vw, 2rem)"
-    fontWeight: 200
-  page-title:
-    fontFamily: "'Archivo Variable', system-ui, sans-serif"
-    fontSize: "clamp(2.25rem, 7vw, 4rem)"
-    fontWeight: 250
+    fontSize: "1.75rem"
+    fontWeight: 300
+    lineHeight: 1
   lede:
     fontFamily: "'Archivo Variable', system-ui, sans-serif"
     fontSize: "1.3125rem"
@@ -80,24 +97,34 @@ typography:
     fontFamily: "'Archivo Variable', system-ui, sans-serif"
     fontSize: "0.875rem"
     fontWeight: 400
+  label:
+    fontFamily: "'Archivo Variable', system-ui, sans-serif"
+    fontSize: "0.8125rem"
+    fontWeight: 650
+    letterSpacing: "0.04em"
   label-small:
     fontFamily: "'Archivo Variable', system-ui, sans-serif"
     fontSize: "0.75rem"
     fontWeight: 650
+    letterSpacing: "0.02em"
 rounded:
+  box: "0px"
   sm: "4px"
   md: "6px"
-  lg: "10px"
 spacing:
-  card-gap: "1rem"
-  card-padding: "1.5rem"
   gutter: "clamp(1.25rem, 5vw, 4rem)"
   section: "clamp(4rem, 9vw, 7rem)"
+  shelf: "3.5rem"
+  box-gap: "0.875rem"
+  box-padding: "1rem 1.125rem"
+  box-lid: "0.625rem"
+  crate-lid: "2.25rem"
   target: "2.75rem"
 components:
   button-primary:
     backgroundColor: "{colors.laranja-lava}"
     textColor: "{colors.tinta-sobre-lava}"
+    typography: "{typography.action}"
     rounded: "{rounded.md}"
     padding: "0 1.25rem"
     height: "{spacing.target}"
@@ -110,148 +137,210 @@ components:
     size: "{spacing.target}"
   button-icon-hover:
     textColor: "{colors.laranja-lava-claro}"
-  card-project:
+  box-project:
+    backgroundColor: "{colors.laranja-lava}"
+    textColor: "{colors.tinta-sobre-lava}"
+    typography: "{typography.box-label}"
+    rounded: "{rounded.box}"
+    padding: "{spacing.box-padding}"
+  box-project-lid:
+    backgroundColor: "{colors.tampa-lava}"
+    height: "{spacing.box-lid}"
+  box-article:
     backgroundColor: "{colors.teal-elevado}"
     textColor: "{colors.osso}"
-    rounded: "{rounded.lg}"
-    padding: "{spacing.card-padding}"
+    typography: "{typography.box-label}"
+    rounded: "{rounded.box}"
+    padding: "{spacing.box-padding}"
+  box-article-lid:
+    backgroundColor: "{colors.tampa-teal}"
+    height: "{spacing.box-lid}"
+  crate:
+    backgroundColor: "{colors.teal-elevado}"
+    textColor: "{colors.osso}"
+    typography: "{typography.crate-title}"
+    rounded: "{rounded.box}"
+  crate-lid:
+    backgroundColor: "{colors.laranja-lava}"
+    height: "{spacing.crate-lid}"
+  filter-button-selected:
+    backgroundColor: "{colors.laranja-lava}"
+    textColor: "{colors.tinta-sobre-lava}"
+    rounded: "{rounded.md}"
+    height: "{spacing.target}"
 ---
 
 # Design System: Paulo Valleriote
 
 ## Overview
 
-**Creative North Star: "O Caderno de Bastidores"**
+**Creative North Star: "A Parede de Caixas"**
 
-Um caderno escuro onde cada seção é um capítulo numerado e o texto é a matéria principal. O tom é pessoal e sóbrio: primeira pessoa, hierarquia clara e muito respiro. O nome em maiúsculas leves abre a página; a ilustração 3D é a única peça com volume.
+O trabalho fica guardado em caixas etiquetadas, empilhadas sobre um fundo teal quase preto. A home abre uma delas: a caixa do projeto em destaque, com a tampa laranja levantada e a captura à mostra. As outras ficam fechadas, cada uma com sua tampa, sua costura e uma etiqueta que diz o que há dentro. O tom continua pessoal e direto: o nome enorme e condensado abre a página, a bio é curta, e o leitor escolhe uma caixa.
 
-O sistema recusa o portfólio de freelancer com grade de skills e formulário. A cor vem do Legnaris, projeto do autor: um teal quase preto, um texto cor de osso e um laranja lava reservado ao que o leitor pode acionar ou que marca a identidade.
+A cor vem do Legnaris, projeto do autor: teal profundo, texto cor de osso e um laranja lava que agora tem corpo. Projetos são caixas laranja; artigos e experiências, caixas de teal elevado. O laranja nunca pinta o chão da página. O sistema recusa o portfólio de freelancer com grade de skills e formulário, e o blog que esconde os projetos.
+
+Fora da home (lista de artigos, posts, página 404) o texto continua sendo a matéria principal: linhas finas, respiro e leitura em coluna estreita. As caixas são para itens de trabalho, não para prosa.
 
 **Key Characteristics:**
 - Tema escuro único na tela; a impressão usa tinta escura sobre papel branco.
-- Uma só família, Archivo, variando peso e tamanho.
-- Seções numeradas de 01 a 04, separadas por linhas finas.
-- Um acento quente sobre neutros frios e osso.
+- Uma só família, Archivo Variable, variando peso, largura e tamanho; os títulos são condensados e pesados.
+- Caixas de canto reto com tampa, costura e sombra curta deslocada para baixo.
+- Projetos em laranja lava, artigos e experiências em teal elevado.
+- A tampa que se levanta é a assinatura: abre ao entrar na tela na caixa em destaque e sobe no hover nas caixas fechadas.
 - Movimento ligado ao scroll, sempre dispensável para ler.
 
 ## Colors
 
-Paleta escura de teal profundo, com texto quente e um único acento.
+Paleta escura de teal profundo, com texto quente e um acento laranja que preenche só as caixas de projeto.
 
 ### Primary
-- **Laranja Lava** (`laranja-lava`): ação principal, saudação do hero, sublinhado de links, marcadores de lista, cursor de texto e seleção.
+- **Laranja Lava** (`laranja-lava`): corpo das caixas de projeto, tampa e borda de 3px da caixa aberta, botão principal, filtro escolhido, sublinhado de links, marcadores de lista, cursor de texto e seleção.
+- **Tampa de Lava** (`tampa-lava`): faixa da tampa nas caixas de projeto fechadas, mais escura que o corpo.
 - **Laranja Lava Claro** (`laranja-lava-claro`): hover, anel de foco e marcação de rascunho.
-- **Tinta sobre Lava** (`tinta-sobre-lava`): texto sobre preenchimento laranja.
-- **Borda Brasa** (`borda-brasa`): contorno dos cards de projeto.
+- **Tinta sobre Lava** (`tinta-sobre-lava`): todo texto e o anel de foco dentro de preenchimento laranja.
+- **Fio sobre Lava** (`fio-sobre-lava`): costura da tampa e fios internos das caixas de projeto.
 
 ### Neutral
-- **Teal Abissal** (`teal-abissal`): fundo da página.
-- **Teal Faixa** (`teal-faixa`): fim do gradiente dos cards e fundo de blocos de código.
-- **Teal Elevado** (`teal-elevado`): início do gradiente dos cards, citações, código em linha e barra de rolagem.
-- **Osso** (`osso`): texto principal.
+- **Teal Abissal** (`teal-abissal`): fundo da página, sempre.
+- **Teal Elevado** (`teal-elevado`): corpo das caixas de artigo e experiência, interior da caixa aberta, citações, código em linha e barra de rolagem.
+- **Tampa Teal** (`tampa-teal`): faixa da tampa nas caixas de artigo e experiência, mais clara que o corpo, para a tampa se destacar do fundo escuro.
+- **Teal Faixa** (`teal-faixa`): fundo de blocos de código.
+- **Osso** (`osso`): texto principal, incluindo as duas linhas do nome na home.
+- **Osso Apagado** (`osso-apagado`): descrições, metadados, coluna lateral das caixas de teal e listas de experiência.
+- **Osso Linha** (`osso-linha`): divisórias, costura e fios internos das caixas de teal, bordas neutras.
+- **Osso Fantasma** (`osso-fantasma`): somente o rótulo do anúncio. Tem 4,9:1 sobre o fundo da página.
 - **Branco de Ícone** (`branco-icone`): somente os ícones de redes no hero.
-- **Osso Apagado** (`osso-apagado`): sobrenome do hero, descrições, metadados e listas de experiência.
-- **Osso Linha** (`osso-linha`): divisórias e bordas neutras.
-- **Osso Fantasma** (`osso-fantasma`): somente os números decorativos do menu e das seções. Tem 4,9:1 sobre o fundo da página.
 
 ### Impressão
-No papel os mesmos tokens são trocados: fundo branco, texto `#161210`, secundário `#403a34`, acento `#a83d0c`.
+No papel os mesmos tokens são trocados: fundo branco, texto `#161210`, secundário `#403a34`, acento `#a83d0c`. As caixas perdem preenchimento e sombra e viram um contorno `osso-linha`; a tampa some.
 
 ### Named Rules
-**A Regra da Brasa.** O laranja marca ação, foco ou identidade. Não preenche fundos de seção nem colore texto corrido.
+**A Regra do Chão.** O laranja preenche caixas de projeto, a tampa e a borda da caixa aberta e controles escolhidos. Nunca pinta o fundo da página nem uma faixa de seção, e nunca colore texto corrido.
+
+**A Regra da Tinta.** Dentro do laranja, texto, fios e foco são em tinta sobre lava; nunca osso.
 
 ## Typography
 
 **Display Font:** Archivo Variable (com reserva métrica em Arial ou Roboto)
 **Body Font:** a mesma família
 
-**Character:** leve e ampla nos títulos, firme e legível no texto. O contraste vem do peso e do tamanho, nunca de uma segunda família.
+**Character:** pesada e condensada nos títulos, como letreiro de caixa; firme e legível no texto. O contraste vem do peso, da largura e do tamanho, nunca de uma segunda família.
 
 ### Hierarchy
-- **Display** (200, até 6rem, 0.95): nome no hero, em maiúsculas, largura 105%. Abaixo de 60rem usa `clamp(2.75rem, 14vw, 6rem)`.
-- **Headline** (250, até 2.75rem): títulos de seção em maiúsculas. O título de post usa até 4rem com `-0.015em`.
-- **Title** (350, 1.625rem): artigos e experiências.
-- **Card title** (600, 1.375rem): projetos.
+- **Display** (900, largura 62, `clamp(3.25rem, 16vw, 5.5rem)`, 0.86): o nome na home, em maiúsculas, as duas linhas em osso.
+- **Crate title** (900, largura 62, `clamp(2.5rem, 9vw, 3.5rem)`, 0.9): título da caixa aberta, em maiúsculas.
+- **Headline** (800, largura 62, até 2.25rem, 1): títulos das prateleiras e das seções, em maiúsculas, sem número.
+- **Box label** (700, largura 75, 1.3125rem, 1.08): o rótulo de cada caixa fechada, em maiúsculas, com fio abaixo.
+- **Title** (350, 1.625rem): títulos na lista de artigos.
+- **Page title** (250, até 4rem, `-0.015em`): título de post e da 404.
+- **Intro** (400, até 1.25rem, 1.55): bio da home, com no máximo 34ch; o trecho de prova vai em `osso-apagado`.
 - **Body** (400, 1.0625rem, 1.65): texto da interface.
 - **Reading** (400, 1.125rem, 1.75): corpo dos posts, com no máximo 68ch.
-- **Label** (650, 0.8125rem, 0.04em): menu em maiúsculas; `label-small` em telas estreitas.
-- **Apoio:** `greeting` e `intro` no hero, `section-number` nas seções, `page-title` nas páginas internas, `lede` em descrições, `action` em botões e `meta` em metadados.
+- **Box text** (400, 0.9375rem, 1.45): descrição dentro da etiqueta.
+- **Run** (400, 0.8125rem, 1.35) e **Run number** (300, 1.75rem, 1): a coluna lateral da caixa; o número (minutos de leitura) fica grande e leve sobre a legenda.
+- **Label** (650, 0.8125rem, 0.04em): menu em maiúsculas; `label-small` até 30rem.
+- **Apoio:** `lede` em descrições, `action` em botões e links de ação, `meta` em metadados com algarismos tabulares.
 
 ### Named Rules
-**A Regra de Uma Família.** Hierarquia se resolve com peso, tamanho e caixa da Archivo.
+**A Regra de Uma Família.** Hierarquia se resolve com peso, largura, tamanho e caixa da Archivo.
+
+**A Regra do Letreiro.** Largura condensada (62 a 75) só em títulos curtos em maiúsculas: nome, prateleiras, seções e rótulos de caixa. Texto corrido fica na largura normal.
 
 ## Layout
 
-Coluna central de até 76rem com margem lateral fluida (`gutter`); posts em 46rem. A partir de 60rem, o hero fica em duas colunas (1.15 e 0.85) e cada seção divide título e conteúdo (5 e 7). A seção de projetos ocupa a largura toda: um card em destaque com dois terços e dois empilhados no terço restante. Abaixo de 60rem tudo vira uma coluna.
+Coluna central de até 76rem com margem lateral fluida (`gutter`); posts em 46rem.
 
-Até 30rem o seletor de idioma sobe para cima do menu e os números do menu somem. Abaixo de 21.5rem o menu vira uma grade 2×2.
+Na home, a partir de 60rem, a página tem duas colunas (0.8 e 1.2, intervalo `clamp(2rem, 4vw, 4rem)`): à esquerda o nome, a bio, as redes e a ilustração de até 26rem; quando a tela também tem ao menos 64rem de altura, essa coluna fica presa ao topo (`sticky`, 1.5rem) enquanto as prateleiras rolam à direita. Abaixo de 60rem tudo vira uma coluna, na ordem nome, bio, redes, ilustração (até 21rem) e prateleiras.
 
-O ritmo é aberto: seções com `section` de respiro vertical, cards com intervalo curto. Todo controle isolado tem alvo mínimo de `target`; links dentro de frases são exceção.
+Cada prateleira é um título seguido das caixas; entre prateleiras há `shelf` de respiro. A caixa aberta ocupa a largura toda e, a partir de 40rem, divide-se em captura (1.5) e etiqueta (1). As caixas fechadas ficam em grade de 2 a partir de 40rem, com `box-gap` entre elas; experiências ficam uma por linha. Sobre e Experiência seguem como seções com fio no topo, título à esquerda (5) e conteúdo à direita (7) a partir de 60rem.
+
+O menu tem quatro itens sem número, na ordem Projetos, Artigos, Sobre, Experiência. Até 30rem o seletor de idioma sobe para cima do menu; abaixo de 21.5rem o menu vira uma grade 2×2.
+
+Todo controle isolado tem alvo mínimo de `target`; links dentro de frases são exceção. Nas caixas, o alvo é a caixa inteira.
 
 ## Elevation & Depth
 
-Hoje a interface é plana: não há `box-shadow`. A profundidade vem de linhas finas, do gradiente de `teal-elevado` para `teal-faixa` nos cards e das camadas da ilustração, que se movem com o ponteiro e, quando há mapa de profundidade, giram em WebGL.
+As caixas têm volume. A profundidade vem de sombras curtas deslocadas para baixo, da tampa em tom próprio, mais larga que a caixa e com costura e da tampa da caixa aberta em perspectiva. A página em si é plana; seções e listas de texto continuam separadas por fios.
 
-Sombras são permitidas em componentes novos. Nenhum valor está definido; o primeiro uso deve registrá-lo aqui.
+### Shadow Vocabulary
+- **Caixa** (`box-shadow: 0 0.375rem 0.5rem rgba(0, 0, 0, 0.45)`): toda caixa fechada e a caixa aberta.
+- **Faixa da tampa** (`box-shadow: 0 1px 2px rgba(0, 0, 0, 0.35)`): a tampa das caixas fechadas sobre o corpo.
+- **Captura** (`box-shadow: 0 0.5rem 1.5rem rgba(0, 0, 0, 0.5)`): a captura dentro da caixa aberta, que fica acima do fundo da caixa.
+- **Tampa** (`box-shadow: 0 -0.25rem 0.75rem rgba(0, 0, 0, 0.35)`): a tampa levantada da caixa aberta, projetando para cima.
 
 ### Named Rules
-**A Regra da Sombra com Origem.** Uma sombra tem deslocamento e desfoque suave. Halo colorido sem deslocamento é decoração e não entra.
+**A Regra da Sombra com Origem.** Uma sombra tem deslocamento, desfoque suave e cor preta. Halo colorido sem deslocamento é decoração e não entra.
+
+**A Regra do Volume Contado.** Só caixas e o que está dentro delas têm sombra. Texto, seções, menu e botões são planos.
 
 ## Shapes
 
-Cantos discretos em três passos: `sm` no código em linha, `md` em botões, ícones, citações e blocos de código, `lg` nos cards. Contornos de 1px. Não há pílulas nem círculos na interface.
+Caixas de canto reto (`box`), sem raio. Controles têm cantos discretos: `sm` no código em linha, `md` em botões, ícones, filtros, citações e blocos de código. A caixa aberta tem borda de 3px em laranja lava; as caixas fechadas não têm borda e se definem pelo preenchimento, pela tampa e pela sombra. Fios internos de 1px separam rótulo, texto e coluna lateral. Não há pílulas nem círculos.
 
 ## Components
 
-A direção para componentes novos é **tátil e marcante**: presença clara, contraste e resposta visível ao ponteiro e ao foco. Os componentes atuais, descritos abaixo, são mais contidos; torná-los mais marcantes é uma mudança à parte.
+A direção é **tátil e marcante**: presença clara, contraste e resposta visível ao ponteiro e ao foco.
 
 ### Buttons
-- **Primary:** preenchido em laranja lava, texto em tinta sobre lava, peso 650, 0.9375rem, altura `target`.
-- **Hover / Focus:** o fundo clareia; foco com contorno de 2px em lava claro, afastado 4px.
+- **Primary:** preenchido em laranja lava, texto em tinta sobre lava, `action`, altura `target`, canto `md`. Na impressão vira contorno.
+- **Hover / Focus:** o fundo clareia; foco global com contorno de 2px em lava claro, afastado 4px.
 - **Ícone:** quadrado de `target`, borda `osso-linha`, ícone branco de 1.25rem; no hover, borda e ícone em lava claro.
 - **Resumo expansível:** contorno laranja, sem preenchimento ("Read more").
 
-### Cards / Containers
-- **Corner Style:** `lg`.
-- **Background:** gradiente a 160° de `teal-elevado` para `teal-faixa`.
-- **Border:** 1px em `borda-brasa`.
-- **Internal Padding:** `card-padding`; metadados empurrados para a base.
-- **Captura:** no hover a imagem cresce para 1.02 em 400ms, sem mover o card.
+### Caixa fechada
+Assinatura das listas de trabalho na home.
+- **Estrutura:** tampa de `box-lid` no topo, 3px mais larga que a caixa de cada lado, com costura de 1px e sombra de faixa; abaixo, etiqueta à esquerda (`box-padding`) e coluna lateral à direita (6.25rem; 9rem em experiências), separadas por fio vertical. O rótulo em `box-label` tem fio abaixo.
+- **Projeto:** corpo em laranja lava, tampa em tampa de lava, fios em fio sobre lava, texto e foco em tinta sobre lava.
+- **Artigo e experiência:** corpo em teal elevado, tampa em tampa teal, fios em osso linha; coluna lateral em osso apagado, com o número de minutos em osso.
+- **Ação:** o link do rótulo cobre a caixa inteira. No hover ou foco, a caixa sobe 0.25rem e a tampa se descola 0.375rem e inclina 35°, em 350ms com a curva de chegada. Experiências não têm link e não se movem.
+- **Estreito:** abaixo de 40rem a experiência empilha, com as datas acima da etiqueta.
 
-### Linhas de artigo e experiência
-Lista sem caixa, separada por linhas `osso-linha`. Título em `title`, metadados em 0.875rem `osso-apagado`. A linha inteira do artigo é clicável pelo link do título; no hover, o título fica em lava claro.
+### Caixa aberta
+A caixa do projeto em destaque, uma por página.
+- **Estrutura:** interior em teal elevado com borda de 3px em laranja lava e sombra de caixa; captura com sombra própria e etiqueta com título em `crate-title`, descrição em osso apagado, metadados e links de ação.
+- **Tampa:** faixa laranja de `crate-lid` presa pela borda de cima, em perspectiva. Em repouso fica inclinada a 40°; no hover ou foco dentro da caixa, abre para 30°. Na primeira vez que a caixa aparece (35% visível) a página a marca como aberta, e a tampa gira uma vez de 88° (quase fechada) para os 40° de repouso, em 1100ms com a curva de chegada e 150ms de atraso. Um script inline, rodando durante a leitura do HTML, a deixa fechada (88°) antes da primeira pintura, para que ela não apareça aberta e depois feche. Sem JavaScript ou com movimento reduzido, a tampa já está em repouso, aberta.
+
+### Linhas de artigo
+Fora da home, a lista de artigos continua sem caixa, separada por linhas `osso-linha`. Título em `title`, metadados em `meta` e `osso-apagado`. A linha inteira é clicável pelo link do título; no hover, o título fica em lava claro.
 
 ### Tags e filtro
-Na linha do artigo e no cabeçalho do post, as tags são links de texto com `#`, em `meta`, `osso-apagado`, com sublinhado laranja. Na página de artigos, o filtro é uma fileira de botões de altura `target`, canto `md` e borda `osso-linha`; o escolhido é preenchido em laranja lava. Um filtro por vez, guardado em `?tag=`.
+As tags são links de texto com `#`, em `meta`, `osso-apagado`, com sublinhado laranja. Na página de artigos, o filtro é uma fileira de botões de altura `target`, canto `md` e borda `osso-linha`; o escolhido é preenchido em laranja lava. Um filtro por vez, guardado em `?tag=`.
 
 ### Navigation
-Menu numerado no topo, em maiúsculas, sem sublinhado; hover em lava claro. O seletor de idioma é um link sublinhado à direita. Há um link para pular ao conteúdo.
+Menu de quatro itens no topo, em `label` maiúsculo, sem número e sem sublinhado; hover em lava claro. O seletor de idioma é um link sublinhado em osso apagado à direita. Há um link para pular ao conteúdo.
 
 ### Cabeçalho de seção
-Número grande em peso 200 e `osso-fantasma`, seguido do título em maiúsculas. A numeração segue a ordem do menu.
+Título em `headline`, sozinho, sem número nem rótulo acima. É o mesmo letreiro das prateleiras.
 
 ### Ilustração do topo
-Camadas recortadas sobre uma tela de proporção 2:3: a figura reage ao ponteiro e quatro objetos flutuam em ciclos de 5.6 a 7.6s. Um botão pausa o movimento. Os objetos param fora da tela.
+Camadas recortadas sobre uma tela de proporção 2:3: a figura reage ao ponteiro (e gira em WebGL quando há mapa de profundidade) e quatro objetos flutuam em ciclos de 5.6 a 7.6s. Um botão de `target` pausa o movimento. Os objetos param fora da tela.
 
 ### Movimento
-- **Entrada do nome:** revelação por `clip-path` em 900ms, `cubic-bezier(0.16, 1, 0.3, 1)`, com 100ms entre linhas.
-- **Chegada por scroll:** títulos de seção usam a mesma revelação lateral; conteúdo, cards e experiências sobem até 6rem, limitados a 12% da altura da tela. A opacidade completa na metade do intervalo.
+- **Curva de chegada:** `cubic-bezier(0.16, 1, 0.3, 1)` em todo movimento de entrada e resposta.
+- **Entrada do nome:** revelação por `clip-path` em 900ms, com 100ms entre linhas.
+- **Tampa da caixa aberta:** animação por tempo, disparada uma vez quando a caixa entra na tela (`IntersectionObserver`, 35%); não é ligada ao scroll.
+- **Seções:** títulos usam a revelação lateral; o corpo de Sobre sobe até 6rem, limitado a 12% da altura da tela, e a opacidade completa na metade do intervalo. Experiências entram uma por vez; no desktop a primeira atrasa para o título chegar antes.
 - **Intervalos:** limitados pela altura da tela (`min` entre rem e `svh`), para telas baixas não ficarem com texto apagado.
-- **Um por vez:** projetos e experiências entram individualmente; no desktop, o segundo card e a primeira experiência atrasam.
-- **Alternativas:** com movimento reduzido, na impressão ou sem suporte a `animation-timeline`, o conteúdo está simplesmente visível.
+- **Alternativas:** com movimento reduzido, na impressão ou sem suporte a `animation-timeline`, o conteúdo está simplesmente visível e a tampa, em repouso aberta; transições são desligadas com movimento reduzido.
 
 ## Do's and Don'ts
 
 ### Do:
 - **Do** usar os tokens de `:root`; a paleta de impressão depende deles.
+- **Do** guardar itens de trabalho (projetos, artigos, experiências) em caixas e deixar a prosa em coluna com fios.
+- **Do** dar a cada caixa fechada sua tampa mais larga, com costura, e a sombra de caixa (`0 0.375rem 0.5rem rgba(0, 0, 0, 0.45)`).
+- **Do** fazer o link do rótulo cobrir a caixa inteira quando a caixa leva a algum lugar.
 - **Do** manter o conteúdo visível por padrão; animação é acréscimo.
-- **Do** separar conteúdo com linhas finas e respiro antes de criar um card.
-- **Do** dar a todo controle isolado pelo menos 2.75rem de alvo e foco visível.
+- **Do** dar a todo controle isolado pelo menos 2.75rem de alvo e foco visível; dentro do laranja, foco em tinta sobre lava.
 - **Do** escrever as animações de scroll com propriedades separadas; o minificador quebra o atalho com `animation-timeline`.
 
 ### Don't:
 - **Don't** montar o portfólio de freelancer com grade de skills e formulário.
+- **Don't** pintar o fundo da página ou uma faixa de seção de laranja.
 - **Don't** introduzir uma segunda família tipográfica de destaque.
+- **Don't** arredondar os cantos das caixas.
 - **Don't** usar `osso-fantasma` em texto que o leitor precisa ler.
+- **Don't** abrir mais de uma caixa por página.
 - **Don't** animar a seção inteira e seus itens ao mesmo tempo.
 - **Don't** usar halo colorido como sombra.

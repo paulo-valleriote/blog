@@ -1,6 +1,6 @@
 {
   "schemaVersion": 2,
-  "generatedAt": "2026-11-29T16:32:21+00:00",
+  "generatedAt": "2026-12-09T13:21:22+00:00",
   "title": "Design System: Paulo Valleriote",
   "extensions": {
     "colorMeta": {
@@ -47,6 +47,21 @@
           "oklch(72% 0.028 202)",
           "oklch(84% 0.023 202)",
           "oklch(95% 0.018 202)"
+        ]
+      },
+      "tampa-teal": {
+        "role": "neutral",
+        "displayName": "Tampa Teal",
+        "canonical": "#1D4245",
+        "tonalRamp": [
+          "oklch(15% 0.015 201)",
+          "oklch(26% 0.020 201)",
+          "oklch(38% 0.025 201)",
+          "oklch(49% 0.030 201)",
+          "oklch(61% 0.035 201)",
+          "oklch(72% 0.030 201)",
+          "oklch(84% 0.025 201)",
+          "oklch(95% 0.019 201)"
         ]
       },
       "osso": {
@@ -139,6 +154,21 @@
           "oklch(95% 0.086 45)"
         ]
       },
+      "tampa-lava": {
+        "role": "primary",
+        "displayName": "Tampa de Lava",
+        "canonical": "#C94E18",
+        "tonalRamp": [
+          "oklch(15% 0.071 42)",
+          "oklch(26% 0.097 42)",
+          "oklch(38% 0.122 42)",
+          "oklch(49% 0.148 42)",
+          "oklch(61% 0.170 42)",
+          "oklch(72% 0.145 42)",
+          "oklch(84% 0.119 42)",
+          "oklch(95% 0.094 42)"
+        ]
+      },
       "tinta-sobre-lava": {
         "role": "primary",
         "displayName": "Tinta sobre Lava",
@@ -154,19 +184,19 @@
           "oklch(95% 0.016 47)"
         ]
       },
-      "borda-brasa": {
+      "fio-sobre-lava": {
         "role": "primary",
-        "displayName": "Borda Brasa",
-        "canonical": "rgba(242, 106, 46, 0.45)",
+        "displayName": "Fio sobre Lava",
+        "canonical": "rgba(28, 13, 6, 0.3)",
         "tonalRamp": [
-          "oklch(15% 0.076 42)",
-          "oklch(26% 0.103 42)",
-          "oklch(38% 0.130 42)",
-          "oklch(49% 0.157 42)",
-          "oklch(61% 0.180 42)",
-          "oklch(72% 0.153 42)",
-          "oklch(84% 0.126 42)",
-          "oklch(95% 0.099 42)"
+          "oklch(15% 0.012 47)",
+          "oklch(26% 0.017 47)",
+          "oklch(38% 0.021 47)",
+          "oklch(49% 0.026 47)",
+          "oklch(61% 0.029 47)",
+          "oklch(72% 0.025 47)",
+          "oklch(84% 0.021 47)",
+          "oklch(95% 0.016 47)"
         ]
       },
       "branco-icone": {
@@ -188,19 +218,31 @@
     "typographyMeta": {
       "display": {
         "displayName": "Display",
-        "purpose": "Nome no hero."
+        "purpose": "O nome na home, em maiúsculas, condensado (largura 62)."
+      },
+      "crate-title": {
+        "displayName": "Título da caixa aberta",
+        "purpose": "Projeto em destaque, em maiúsculas, condensado."
       },
       "headline": {
-        "displayName": "Headline",
-        "purpose": "Títulos de seção."
+        "displayName": "Letreiro de prateleira e seção",
+        "purpose": "Títulos de prateleira e de seção, em maiúsculas, largura 62."
+      },
+      "box-label": {
+        "displayName": "Rótulo de caixa",
+        "purpose": "Rótulo das caixas fechadas, em maiúsculas, largura 75."
       },
       "title": {
         "displayName": "Title",
-        "purpose": "Artigos e experiências."
+        "purpose": "Títulos na lista de artigos."
       },
-      "card-title": {
-        "displayName": "Card title",
-        "purpose": "Projetos."
+      "page-title": {
+        "displayName": "Título de página",
+        "purpose": "Título de post e da 404."
+      },
+      "intro": {
+        "displayName": "Intro",
+        "purpose": "Bio da home, até 34ch."
       },
       "body": {
         "displayName": "Body",
@@ -208,61 +250,88 @@
       },
       "reading": {
         "displayName": "Reading",
-        "purpose": "Corpo dos posts."
+        "purpose": "Corpo dos posts, até 68ch."
       },
-      "label": {
-        "displayName": "Label",
-        "purpose": "Menu."
+      "box-text": {
+        "displayName": "Texto da etiqueta",
+        "purpose": "Descrição dentro da caixa."
       },
-      "intro": {
-        "displayName": "Intro",
-        "purpose": "Frase de apresentação do hero."
+      "run": {
+        "displayName": "Coluna lateral",
+        "purpose": "Legenda da coluna lateral da caixa."
       },
-      "greeting": {
-        "displayName": "Greeting",
-        "purpose": "Saudação do hero."
-      },
-      "section-number": {
-        "displayName": "Section number",
-        "purpose": "Número decorativo da seção."
-      },
-      "page-title": {
-        "displayName": "Page title",
-        "purpose": "Título de post, lista e 404."
+      "run-number": {
+        "displayName": "Número da coluna",
+        "purpose": "Minutos de leitura, grande e leve."
       },
       "lede": {
         "displayName": "Lede",
-        "purpose": "Descrição em destaque."
+        "purpose": "Descrições de página."
       },
       "action": {
-        "displayName": "Action",
-        "purpose": "Botões e resumo expansível."
+        "displayName": "Ação",
+        "purpose": "Botões e links de ação."
       },
       "meta": {
         "displayName": "Meta",
-        "purpose": "Metadados, rodapé e código."
+        "purpose": "Metadados com algarismos tabulares."
+      },
+      "label": {
+        "displayName": "Label",
+        "purpose": "Menu em maiúsculas."
       },
       "label-small": {
-        "displayName": "Label small",
-        "purpose": "Menu em telas estreitas."
+        "displayName": "Label pequeno",
+        "purpose": "Menu até 30rem."
       }
     },
-    "shadows": [],
+    "shadows": [
+      {
+        "name": "caixa",
+        "value": "0 0.375rem 0.5rem rgba(0, 0, 0, 0.45)",
+        "purpose": "Toda caixa fechada e a caixa aberta."
+      },
+      {
+        "name": "captura",
+        "value": "0 0.5rem 1.5rem rgba(0, 0, 0, 0.5)",
+        "purpose": "Captura dentro da caixa aberta."
+      },
+      {
+        "name": "faixa-da-tampa",
+        "value": "0 1px 2px rgba(0, 0, 0, 0.35)",
+        "purpose": "Tampa das caixas fechadas sobre o corpo."
+      },
+      {
+        "name": "tampa",
+        "value": "0 -0.25rem 0.75rem rgba(0, 0, 0, 0.35)",
+        "purpose": "Tampa levantada da caixa aberta."
+      }
+    ],
     "motion": [
       {
         "name": "ease-arrival",
         "value": "cubic-bezier(0.16, 1, 0.3, 1)",
-        "purpose": "Entrada do nome e zoom das capturas."
+        "purpose": "Todo movimento de entrada e resposta."
       },
       {
         "name": "hero-reveal",
         "value": "900ms, 100ms entre linhas",
-        "purpose": "Entrada única do nome."
+        "purpose": "Entrada única do nome por clip-path."
+      },
+      {
+        "name": "box-lift",
+        "value": "350ms; caixa sobe 0.25rem, tampa sobe 0.375rem e inclina rotateX(35deg)",
+        "purpose": "Hover e foco nas caixas fechadas com link."
+      },
+      {
+        "name": "crate-lid-open",
+        "value": "1100ms cubic-bezier(0.16, 1, 0.3, 1) 150ms; rotateX(88deg) -> rotateX(40deg)",
+        "purpose": "Tampa da caixa aberta, uma vez, quando um IntersectionObserver (threshold 0.35) marca a caixa como aberta. Sem JS ou com movimento reduzido, repousa a 40deg; hover/foco leva a 30deg em 600ms."
       },
       {
         "name": "scroll-rise",
         "value": "min(6rem, 12svh), opacidade completa em 50%",
-        "purpose": "Chegada de conteúdo ligada ao scroll."
+        "purpose": "Chegada de conteúdo das seções ligada ao scroll."
       },
       {
         "name": "scroll-range-section",
@@ -272,7 +341,7 @@
       {
         "name": "scroll-range-item",
         "value": "entry min(4rem, 10svh) -> entry min(12rem, 30svh)",
-        "purpose": "Cards e experiências."
+        "purpose": "Experiências, uma por vez."
       },
       {
         "name": "shot-hover",
@@ -290,8 +359,16 @@
         "value": "30rem"
       },
       {
+        "name": "boxes",
+        "value": "40rem"
+      },
+      {
         "name": "desktop",
         "value": "60rem"
+      },
+      {
+        "name": "sticky-hero",
+        "value": "min-width 60rem and min-height 50rem"
       }
     ]
   },
@@ -300,88 +377,128 @@
       "name": "Botão principal",
       "kind": "button",
       "refersTo": "button-primary",
-      "description": "A única ação preenchida de uma tela.",
-      "html": "<a href=\"#\" class=\"ds-btn\">Read the articles</a>",
+      "description": "A ação preenchida de uma tela (ex.: voltar à home na 404).",
+      "html": "<a href=\"#\" class=\"ds-btn\">Go to the home page</a>",
       "css": ".ds-btn { font-family: var(--font); display: inline-flex; align-items: center; min-height: 2.75rem; padding: 0 1.25rem; border-radius: 6px; background: var(--accent); color: var(--accent-ink); font-weight: 650; font-size: 0.9375rem; text-decoration: none; } .ds-btn:hover { background: var(--accent-hover); } .ds-btn:focus-visible { outline: 2px solid var(--accent-hover); outline-offset: 4px; }"
     },
     {
       "name": "Botão de ícone",
       "kind": "button",
       "refersTo": "button-icon",
-      "description": "Ícone com borda, para redes e controles.",
-      "html": "<a href=\"#\" class=\"ds-icon\" aria-label=\"Seguir\"><svg viewBox=\"0 0 24 24\" width=\"20\" height=\"20\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" aria-hidden=\"true\"><path d=\"M5 12h14M13 6l6 6-6 6\"/></svg></a>",
-      "css": ".ds-icon { display: grid; place-items: center; width: 2.75rem; height: 2.75rem; border: 1px solid var(--line); border-radius: 6px; color: #fff; } .ds-icon:hover { color: var(--accent-hover); border-color: var(--accent-hover); } .ds-icon:focus-visible { outline: 2px solid var(--accent-hover); outline-offset: 4px; }"
+      "description": "Redes no hero: quadrado de 2.75rem com ícone SVG.",
+      "html": "<a href=\"#\" class=\"ds-icon\" aria-label=\"GitHub\"><svg viewBox=\"0 0 24 24\" aria-hidden=\"true\"><path d=\"M12 .5a11.5 11.5 0 0 0-3.64 22.4c.58.1.79-.25.79-.56v-2c-3.2.7-3.88-1.37-3.88-1.37-.52-1.33-1.28-1.69-1.28-1.69-1.05-.71.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.77 2.7 1.26 3.36.96.1-.75.4-1.26.73-1.55-2.55-.29-5.24-1.28-5.24-5.68 0-1.26.45-2.28 1.19-3.09-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.17 1.18a11 11 0 0 1 5.77 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.59.23 2.76.11 3.05.74.81 1.19 1.83 1.19 3.09 0 4.41-2.69 5.38-5.26 5.67.41.36.78 1.06.78 2.14v3.17c0 .31.21.67.8.56A11.5 11.5 0 0 0 12 .5Z\"/></svg></a>",
+      "css": ".ds-icon { display: grid; place-items: center; width: 2.75rem; height: 2.75rem; border: 1px solid var(--line); border-radius: 6px; color: var(--icon); } .ds-icon:hover { color: var(--accent-hover); border-color: var(--accent-hover); } .ds-icon:focus-visible { outline: 2px solid var(--accent-hover); outline-offset: 4px; } .ds-icon svg { width: 1.25rem; height: 1.25rem; fill: currentColor; }"
     },
     {
-      "name": "Card de projeto",
+      "name": "Caixa de projeto",
       "kind": "card",
-      "refersTo": "card-project",
-      "description": "Projeto com título, texto, tecnologia e links.",
-      "html": "<article class=\"ds-card\"><h3>Legnaris</h3><p>A living fifth-edition character sheet.</p><a href=\"#\">Visit</a></article>",
-      "css": ".ds-card { font-family: var(--font); color: var(--text); padding: 1.5rem; background: linear-gradient(160deg, var(--raised), var(--band)); border: 1px solid rgba(242, 106, 46, 0.45); border-radius: 10px; } .ds-card h3 { margin: 0 0 0.75rem; font-size: 1.375rem; font-weight: 600; } .ds-card a { display: inline-flex; align-items: center; min-height: 2.75rem; color: inherit; font-weight: 650; text-decoration-color: var(--accent); } .ds-card a:hover { color: var(--accent-hover); }"
+      "refersTo": "box-project",
+      "description": "Projeto fechado na prateleira: corpo laranja, tampa com costura, coluna lateral separada por fio.",
+      "html": "<div class=\"ds-box ds-project\"><div class=\"ds-tag\"><h3><a href=\"#\">Outbox</a></h3><p>Eventos que só saem depois de gravados.</p></div><p class=\"ds-run\">Go · Postgres</p></div>",
+      "css": ".ds-box { font-family: var(--font); position: relative; display: grid; grid-template-columns: minmax(0, 1fr) 6.25rem; max-width: 26rem; padding-top: 0.625rem; box-shadow: 0 0.375rem 0.5rem rgba(0,0,0,0.45); transition: translate 350ms cubic-bezier(0.16,1,0.3,1); } .ds-box::before { content: ''; position: absolute; left: -3px; right: -3px; top: 0; height: 0.625rem; box-shadow: 0 1px 2px rgba(0,0,0,0.35); background: var(--lid); border-bottom: 1px solid var(--box-rule); transform-origin: 50% 100%; transition: translate 350ms cubic-bezier(0.16,1,0.3,1), transform 350ms cubic-bezier(0.16,1,0.3,1); } .ds-box:hover, .ds-box:focus-within { translate: 0 -0.25rem; } .ds-box:hover::before, .ds-box:focus-within::before { translate: 0 -0.375rem; transform: perspective(30rem) rotateX(35deg); } .ds-box .ds-tag { padding: 1rem 1.125rem; border-right: 1px solid var(--box-rule); } .ds-box h3 { margin: 0; padding-bottom: 0.5rem; border-bottom: 1px solid var(--box-rule); font-size: 1.3125rem; font-weight: 700; font-stretch: 75%; text-transform: uppercase; line-height: 1.08; letter-spacing: 0.005em; } .ds-box h3 a { color: inherit; text-decoration: none; } .ds-box h3 a::after { content: ''; position: absolute; inset: 0; } .ds-box a:focus-visible { outline: 2px solid var(--accent-hover); outline-offset: 4px; } .ds-box .ds-tag p { margin: 0.5rem 0 0; font-size: 0.9375rem; line-height: 1.45; } .ds-box .ds-run { margin: 0; padding: 1rem 0.875rem; font-size: 0.8125rem; line-height: 1.35; } .ds-box .ds-run strong { display: block; font-size: 1.75rem; font-weight: 300; line-height: 1; margin-bottom: 0.25rem; } .ds-project { --box-rule: rgba(28,13,6,0.3); --lid: #c94e18; background: var(--accent); color: var(--accent-ink); } .ds-project a:focus-visible { outline-color: var(--accent-ink); }"
     },
     {
-      "name": "Menu numerado",
-      "kind": "nav",
-      "description": "Navegação do topo; os números seguem as seções.",
-      "html": "<nav class=\"ds-nav\"><a href=\"#\"><span>01</span>About</a><a href=\"#\"><span>02</span>Projects</a></nav>",
-      "css": ".ds-nav { font-family: var(--font); display: flex; gap: 2rem; } .ds-nav a { display: inline-flex; align-items: center; min-height: 2.75rem; color: var(--text); text-decoration: none; text-transform: uppercase; font-size: 0.8125rem; font-weight: 650; letter-spacing: 0.04em; } .ds-nav span { margin-right: 0.6rem; color: var(--ghost); } .ds-nav a:hover { color: var(--accent-hover); }"
+      "name": "Caixa de artigo",
+      "kind": "card",
+      "refersTo": "box-article",
+      "description": "Artigo fechado: corpo teal elevado, tampa teal faixa, minutos de leitura na coluna lateral.",
+      "html": "<div class=\"ds-box ds-article\"><div class=\"ds-tag\"><h3><a href=\"#\">Um outbox para eventos que merecem</a></h3><p class=\"ds-meta\">Artigo · 2 dez 2026</p></div><p class=\"ds-run\"><strong>9</strong> min</p></div>",
+      "css": ".ds-box { font-family: var(--font); position: relative; display: grid; grid-template-columns: minmax(0, 1fr) 6.25rem; max-width: 26rem; padding-top: 0.625rem; box-shadow: 0 0.375rem 0.5rem rgba(0,0,0,0.45); transition: translate 350ms cubic-bezier(0.16,1,0.3,1); } .ds-box::before { content: ''; position: absolute; left: -3px; right: -3px; top: 0; height: 0.625rem; box-shadow: 0 1px 2px rgba(0,0,0,0.35); background: var(--lid); border-bottom: 1px solid var(--box-rule); transform-origin: 50% 100%; transition: translate 350ms cubic-bezier(0.16,1,0.3,1), transform 350ms cubic-bezier(0.16,1,0.3,1); } .ds-box:hover, .ds-box:focus-within { translate: 0 -0.25rem; } .ds-box:hover::before, .ds-box:focus-within::before { translate: 0 -0.375rem; transform: perspective(30rem) rotateX(35deg); } .ds-box .ds-tag { padding: 1rem 1.125rem; border-right: 1px solid var(--box-rule); } .ds-box h3 { margin: 0; padding-bottom: 0.5rem; border-bottom: 1px solid var(--box-rule); font-size: 1.3125rem; font-weight: 700; font-stretch: 75%; text-transform: uppercase; line-height: 1.08; letter-spacing: 0.005em; } .ds-box h3 a { color: inherit; text-decoration: none; } .ds-box h3 a::after { content: ''; position: absolute; inset: 0; } .ds-box a:focus-visible { outline: 2px solid var(--accent-hover); outline-offset: 4px; } .ds-box .ds-tag p { margin: 0.5rem 0 0; font-size: 0.9375rem; line-height: 1.45; } .ds-box .ds-run { margin: 0; padding: 1rem 0.875rem; font-size: 0.8125rem; line-height: 1.35; } .ds-box .ds-run strong { display: block; font-size: 1.75rem; font-weight: 300; line-height: 1; margin-bottom: 0.25rem; } .ds-article { --box-rule: var(--line); --lid: #1d4245; background: var(--raised); color: var(--text); } .ds-article .ds-run { color: var(--muted); } .ds-article .ds-run strong { color: var(--text); } .ds-article .ds-meta { color: var(--muted); font-size: 0.8125rem; }"
     },
     {
-      "name": "Cabeçalho de seção",
+      "name": "Caixa aberta",
       "kind": "custom",
-      "description": "Número fantasma e título em maiúsculas.",
-      "html": "<div class=\"ds-head\"><span>01.</span><h2>About</h2></div>",
-      "css": ".ds-head { font-family: var(--font); display: flex; align-items: baseline; gap: 1rem; color: var(--text); } .ds-head span { color: var(--ghost); font-size: 2rem; font-weight: 200; } .ds-head h2 { margin: 0; font-size: 2.75rem; font-weight: 250; text-transform: uppercase; }"
+      "refersTo": "crate",
+      "description": "O projeto em destaque: tampa laranja articulada na borda de cima, interior teal com borda lava, captura e etiqueta.",
+      "html": "<article class=\"ds-crate\"><div class=\"ds-lid\" aria-hidden=\"true\"></div><div class=\"ds-inside\"><div class=\"ds-shot\"></div><div class=\"ds-label\"><h3>Legnaris</h3><p>Ambientes 3D a partir de uma foto.</p><p class=\"ds-links\"><a href=\"#\">Site</a></p></div></div></article>",
+      "css": ".ds-crate { font-family: var(--font); position: relative; margin-top: 3.25rem; max-width: 34rem; color: var(--text); } .ds-lid { position: absolute; left: 0; right: 0; bottom: 100%; height: 2.25rem; background: var(--accent); transform-origin: 50% 100%; transform: perspective(50rem) rotateX(40deg); box-shadow: 0 -0.25rem 0.75rem rgba(0,0,0,0.35); transition: transform 600ms cubic-bezier(0.16,1,0.3,1); } .ds-crate:hover .ds-lid, .ds-crate:focus-within .ds-lid { transform: perspective(50rem) rotateX(30deg); } .ds-inside { display: grid; grid-template-columns: minmax(0,1.5fr) minmax(0,1fr); background: var(--raised); border: 3px solid var(--accent); box-shadow: 0 0.375rem 0.5rem rgba(0,0,0,0.45); } .ds-shot { margin: 1rem 0 1rem 1rem; min-height: 9rem; background: var(--band); box-shadow: 0 0.5rem 1.5rem rgba(0,0,0,0.5); } .ds-label { padding: 1.25rem 1.5rem 1rem; } .ds-label h3 { margin: 0 0 0.75rem; font-size: 3rem; font-weight: 900; font-stretch: 62%; text-transform: uppercase; line-height: 0.9; } .ds-label p { color: var(--muted); margin: 0 0 0.5rem; } .ds-links a { display: inline-flex; align-items: center; min-height: 2.75rem; color: var(--text); font-weight: 650; text-decoration-color: var(--accent); text-underline-offset: 0.2em; } .ds-links a:hover { color: var(--accent-hover); } .ds-links a:focus-visible { outline: 2px solid var(--accent-hover); outline-offset: 4px; }"
+    },
+    {
+      "name": "Menu",
+      "kind": "nav",
+      "refersTo": "nav",
+      "description": "Quatro itens sem número, em maiúsculas; seletor de idioma à direita.",
+      "html": "<header class=\"ds-top\"><nav><ol><li><a href=\"#\">Projects</a></li><li><a href=\"#\">Articles</a></li><li><a href=\"#\">About</a></li><li><a href=\"#\">Experience</a></li></ol></nav><a class=\"ds-lang\" href=\"#\">Português</a></header>",
+      "css": ".ds-top { font-family: var(--font); display: flex; justify-content: space-between; align-items: flex-start; gap: 1rem; color: var(--text); } .ds-top ol { display: flex; flex-wrap: wrap; column-gap: 2rem; list-style: none; margin: 0; padding: 0; } .ds-top a { display: inline-flex; align-items: center; min-height: 2.75rem; color: inherit; text-decoration: none; text-transform: uppercase; font-size: 0.8125rem; font-weight: 650; letter-spacing: 0.04em; } .ds-top a:hover { color: var(--accent-hover); } .ds-top a:focus-visible { outline: 2px solid var(--accent-hover); outline-offset: 4px; } .ds-top .ds-lang { color: var(--muted); text-decoration: underline; text-transform: none; letter-spacing: 0; }"
+    },
+    {
+      "name": "Letreiro de seção",
+      "kind": "custom",
+      "refersTo": "headline",
+      "description": "Título de prateleira e de seção: condensado, pesado, sem número.",
+      "html": "<h2 class=\"ds-shelf\">Personal projects</h2>",
+      "css": ".ds-shelf { font-family: var(--font); margin: 0; color: var(--text); font-size: 2.25rem; font-weight: 800; font-stretch: 62%; letter-spacing: 0.01em; text-transform: uppercase; line-height: 1; }"
     },
     {
       "name": "Linha de artigo",
-      "kind": "custom",
-      "description": "Item de lista sem caixa, separado por linha.",
-      "html": "<article class=\"ds-row\"><h3><a href=\"#\">I stopped asking the agent to remember the rules</a></h3><p>Project · November 19, 2026</p></article>",
-      "css": ".ds-row { position: relative; font-family: var(--font); color: var(--text); padding-block: 1.75rem; border-bottom: 1px solid var(--line); } .ds-row h3 { margin: 0 0 0.5rem; font-size: 1.625rem; font-weight: 350; } .ds-row a { color: inherit; text-decoration: none; } .ds-row:hover h3 { color: var(--accent-hover); } .ds-row p { margin: 0; color: var(--muted); font-size: 0.875rem; } .ds-row h3 a::after { content: ''; position: absolute; inset: 0; }"
+      "kind": "card",
+      "refersTo": "title",
+      "description": "Lista de artigos fora da home: sem caixa, separada por fios; a linha inteira é o link.",
+      "html": "<ul class=\"ds-rows\"><li><article><h3><a href=\"#\">Um outbox para eventos que merecem</a></h3><p class=\"ds-meta\">Artigo · 2 dez 2026</p></article></li></ul>",
+      "css": ".ds-rows { font-family: var(--font); list-style: none; margin: 0; padding: 0; color: var(--text); } .ds-rows article { position: relative; padding-block: 1.75rem; border-top: 1px solid var(--line); } .ds-rows h3 { margin: 0 0 0.5rem; font-size: 1.625rem; font-weight: 350; line-height: 1.15; } .ds-rows h3 a { color: inherit; text-decoration: none; } .ds-rows h3 a::after { content: ''; position: absolute; inset: 0; } .ds-rows article:hover h3 { color: var(--accent-hover); } .ds-rows a:focus-visible { outline: 2px solid var(--accent-hover); outline-offset: 4px; } .ds-meta { margin: 0; font-size: 0.875rem; color: var(--muted); font-variant-numeric: tabular-nums; }"
     }
   ],
   "narrative": {
-    "northStar": "O Caderno de Bastidores",
-    "overview": "Um caderno escuro onde cada seção é um capítulo numerado e o texto é a matéria principal. O tom é pessoal e sóbrio: primeira pessoa, hierarquia clara e muito respiro. O nome em maiúsculas leves abre a página; a ilustração 3D é a única peça com volume.\n\nO sistema recusa o portfólio de freelancer com grade de skills e formulário. A cor vem do Legnaris, projeto do autor: um teal quase preto, um texto cor de osso e um laranja lava reservado ao que o leitor pode acionar ou que marca a identidade.",
+    "northStar": "A Parede de Caixas",
+    "overview": "**Creative North Star: \"A Parede de Caixas\"**\n\nO trabalho fica guardado em caixas etiquetadas, empilhadas sobre um fundo teal quase preto. A home abre uma delas: a caixa do projeto em destaque, com a tampa laranja levantada e a captura à mostra. As outras ficam fechadas, cada uma com sua tampa, sua costura e uma etiqueta que diz o que há dentro. O tom continua pessoal e direto: o nome enorme e condensado abre a página, a bio é curta, e o leitor escolhe uma caixa.\n\nA cor vem do Legnaris, projeto do autor: teal profundo, texto cor de osso e um laranja lava que agora tem corpo. Projetos são caixas laranja; artigos e experiências, caixas de teal elevado. O laranja nunca pinta o chão da página. O sistema recusa o portfólio de freelancer com grade de skills e formulário, e o blog que esconde os projetos.\n\nFora da home (lista de artigos, posts, página 404) o texto continua sendo a matéria principal: linhas finas, respiro e leitura em coluna estreita. As caixas são para itens de trabalho, não para prosa.",
     "keyCharacteristics": [
       "Tema escuro único na tela; a impressão usa tinta escura sobre papel branco.",
-      "Uma só família, Archivo, variando peso e tamanho.",
-      "Seções numeradas de 01 a 04, separadas por linhas finas.",
-      "Um acento quente sobre neutros frios e osso.",
+      "Uma só família, Archivo Variable, variando peso, largura e tamanho; os títulos são condensados e pesados.",
+      "Caixas de canto reto com tampa, costura e sombra curta deslocada para baixo.",
+      "Projetos em laranja lava, artigos e experiências em teal elevado.",
+      "A tampa que se levanta é a assinatura: abre ao entrar na tela na caixa em destaque e sobe no hover nas caixas fechadas.",
       "Movimento ligado ao scroll, sempre dispensável para ler."
     ],
     "rules": [
       {
-        "name": "A Regra da Brasa",
-        "body": "O laranja marca ação, foco ou identidade. Não preenche fundos de seção nem colore texto corrido.",
+        "name": "A Regra do Chão",
+        "body": "O laranja preenche caixas de projeto, a tampa e a borda da caixa aberta e controles escolhidos. Nunca pinta o fundo da página nem uma faixa de seção, e nunca colore texto corrido.",
+        "section": "colors"
+      },
+      {
+        "name": "A Regra da Tinta",
+        "body": "Dentro do laranja, texto, fios e foco são em tinta sobre lava; nunca osso.",
         "section": "colors"
       },
       {
         "name": "A Regra de Uma Família",
-        "body": "Hierarquia se resolve com peso, tamanho e caixa da Archivo.",
+        "body": "Hierarquia se resolve com peso, largura, tamanho e caixa da Archivo.",
+        "section": "typography"
+      },
+      {
+        "name": "A Regra do Letreiro",
+        "body": "Largura condensada (62 a 75) só em títulos curtos em maiúsculas: nome, prateleiras, seções e rótulos de caixa. Texto corrido fica na largura normal.",
         "section": "typography"
       },
       {
         "name": "A Regra da Sombra com Origem",
-        "body": "Uma sombra tem deslocamento e desfoque suave. Halo colorido sem deslocamento é decoração e não entra.",
+        "body": "Uma sombra tem deslocamento, desfoque suave e cor preta. Halo colorido sem deslocamento é decoração e não entra.",
+        "section": "elevation"
+      },
+      {
+        "name": "A Regra do Volume Contado",
+        "body": "Só caixas e o que está dentro delas têm sombra. Texto, seções, menu e botões são planos.",
         "section": "elevation"
       }
     ],
     "dos": [
-      "Do usar os tokens de `:root`; a paleta de impressão depende deles.",
-      "Do manter o conteúdo visível por padrão; animação é acréscimo.",
-      "Do separar conteúdo com linhas finas e respiro antes de criar um card.",
-      "Do dar a todo controle isolado pelo menos 2.75rem de alvo e foco visível.",
-      "Do escrever as animações de scroll com propriedades separadas; o minificador quebra o atalho com `animation-timeline`."
+      "**Do** usar os tokens de `:root`; a paleta de impressão depende deles.",
+      "**Do** guardar itens de trabalho (projetos, artigos, experiências) em caixas e deixar a prosa em coluna com fios.",
+      "**Do** dar a cada caixa fechada sua tampa mais larga, com costura, e a sombra de caixa (`0 0.375rem 0.5rem rgba(0, 0, 0, 0.45)`).",
+      "**Do** fazer o link do rótulo cobrir a caixa inteira quando a caixa leva a algum lugar.",
+      "**Do** manter o conteúdo visível por padrão; animação é acréscimo.",
+      "**Do** dar a todo controle isolado pelo menos 2.75rem de alvo e foco visível; dentro do laranja, foco em tinta sobre lava.",
+      "**Do** escrever as animações de scroll com propriedades separadas; o minificador quebra o atalho com `animation-timeline`."
     ],
     "donts": [
-      "Don't montar o portfólio de freelancer com grade de skills e formulário.",
-      "Don't introduzir uma segunda família tipográfica de destaque.",
-      "Don't usar `osso-fantasma` em texto que o leitor precisa ler.",
-      "Don't animar a seção inteira e seus itens ao mesmo tempo.",
-      "Don't usar halo colorido como sombra."
+      "**Don't** montar o portfólio de freelancer com grade de skills e formulário.",
+      "**Don't** pintar o fundo da página ou uma faixa de seção de laranja.",
+      "**Don't** introduzir uma segunda família tipográfica de destaque.",
+      "**Don't** arredondar os cantos das caixas.",
+      "**Don't** usar `osso-fantasma` em texto que o leitor precisa ler.",
+      "**Don't** abrir mais de uma caixa por página.",
+      "**Don't** animar a seção inteira e seus itens ao mesmo tempo.",
+      "**Don't** usar halo colorido como sombra."
     ]
   }
 }

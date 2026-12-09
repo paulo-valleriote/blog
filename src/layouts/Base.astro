@@ -42,8 +42,8 @@ const url = (l: Locale) => new URL(ui[l].home + path, Astro.site).href;
     <header class="top wrap">
       <nav aria-label={t.nav}>
         <ol>
-          {[['about', t.about], ['projects', t.projects], ['articles', t.articles], ['experience', t.experience]].map(([id, label], i) => (
-            <li><a href={`${t.home}#${id}`}><span aria-hidden="true">0{i + 1}</span>{label}</a></li>
+          {[['projects', t.projects], ['articles', t.articles], ['about', t.about], ['experience', t.experience]].map(([id, label]) => (
+            <li><a href={`${t.home}#${id}`}>{label}</a></li>
           ))}
         </ol>
       </nav>

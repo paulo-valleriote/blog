@@ -38,13 +38,11 @@ img { max-width: 100%; height: auto; }
 .top { display: flex; justify-content: space-between; align-items: flex-start; gap: 1rem; padding-block: 1.75rem; }
 .top ol { display: flex; flex-wrap: wrap; column-gap: 2rem; list-style: none; margin: 0; padding: 0; }
 .top a { display: inline-flex; align-items: center; min-width: 2.75rem; min-height: 2.75rem; text-decoration: none; text-transform: uppercase; font-size: 0.8125rem; font-weight: 650; letter-spacing: 0.04em; }
-.top ol span { color: var(--ghost); margin-right: 0.6rem; font-variant-numeric: tabular-nums; }
 @media (max-width: 30rem) {
   .top { flex-direction: column-reverse; align-items: stretch; gap: 0; }
   .top ol { justify-content: space-between; column-gap: 0.5rem; }
   .top .lang { order: 1; align-self: flex-end; }
   .top a { font-size: 0.75rem; letter-spacing: 0.02em; }
-  .top ol span { display: none; }
 }
 /* Four links no longer share a line on the narrowest phones: two even rows beat one orphan. */
 @media (max-width: 21.49rem) { .top ol { display: grid; grid-template-columns: repeat(2, auto); } }
@@ -85,34 +83,100 @@ img { max-width: 100%; height: auto; }
 @keyframes reveal { from { clip-path: inset(0 100% 0 0); transform: translateX(-0.75rem); } to { clip-path: inset(-0.1em -0.1em -0.1em 0); transform: none; } }
 .intro { max-width: 36ch; margin-block: 2rem; font-size: clamp(1.25rem, 2.4vw, 1.5rem); line-height: 1.45; }
 .intro a { text-decoration-color: var(--accent); }
+.intro .proof { color: var(--muted); }
+
+/* Home: the work is kept in labelled boxes, and the featured project's box stands open. */
+.home { display: grid; gap: 3rem clamp(2rem, 4vw, 4rem); padding-block: 2rem clamp(4rem, 9vw, 7rem); }
+.home .hero { display: block; min-height: 0; padding: 0; }
+.home .hero h1 { font-size: clamp(3.25rem, 16vw, 5.5rem); font-weight: 900; font-stretch: 62%; letter-spacing: -0.005em; line-height: 0.86; }
+.home .hero h1 span:last-child { color: var(--text); }
+.home .intro { max-width: 34ch; margin-block: 1.5rem; font-size: clamp(1.125rem, 2vw, 1.25rem); line-height: 1.55; }
+.hero-art .art { width: min(82vw, 21rem); margin: 0 auto; }
+@media screen and (min-width: 60rem) {
+  .home { grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr); align-items: start; padding-top: 3rem; }
+  .hero-art .art { width: min(100%, 26rem); margin: -1rem 0 0; }
+  /* The name and the figure stay beside the shelves while they scroll. */
+}
+@media screen and (min-width: 60rem) and (min-height: 64rem) { .home .hero { position: sticky; top: 1.5rem; } }
+.shelf + .shelf { margin-top: 3.5rem; }
+.shelf-title, .section h2 { font-size: clamp(1.75rem, 3.5vw, 2.25rem); font-weight: 800; font-stretch: 62%; letter-spacing: 0.01em; text-transform: uppercase; line-height: 1; color: var(--text); }
+.home .all { margin-top: 1rem; }
+
+/* The open box: its lid is hinged on the top edge and swings open as the box comes into view. */
+.crate { position: relative; margin-top: 3.25rem; }
+.lid { position: absolute; left: 0; right: 0; bottom: 100%; height: 2.25rem; background: var(--accent); transform-origin: 50% 100%; transform: perspective(50rem) rotateX(40deg); box-shadow: 0 -0.25rem 0.75rem rgba(0, 0, 0, 0.35); transition: transform 600ms cubic-bezier(0.16, 1, 0.3, 1); }
+.crate:hover .lid, .crate:focus-within .lid { transform: perspective(50rem) rotateX(30deg); }
+/* The page marks the crate the first time it is seen; the lid then swings open once. */
+@media screen and (prefers-reduced-motion: no-preference) { .crate.lid-armed:not(.is-open) .lid { transform: perspective(50rem) rotateX(88deg); } .crate.is-open .lid { animation: lid-open 1100ms cubic-bezier(0.16, 1, 0.3, 1) 150ms both; } }
+@keyframes lid-open { from { transform: perspective(50rem) rotateX(88deg); } }
+.inside { display: grid; background: var(--raised); border: 3px solid var(--accent); box-shadow: 0 0.375rem 0.5rem rgba(0, 0, 0, 0.45); }
+.inside .shot { padding: 1rem 1rem 0; border: 0; }
+.inside .shot img { box-shadow: 0 0.5rem 1.5rem rgba(0, 0, 0, 0.5); }
+.inside .label { display: flex; flex-direction: column; padding: 1.25rem 1.5rem 1rem; }
+.inside h3 { font-size: clamp(2.5rem, 9vw, 3.5rem); font-weight: 900; font-stretch: 62%; text-transform: uppercase; line-height: 0.9; margin-bottom: 0.75rem; }
+.inside .label > p:not(.meta, .links) { color: var(--muted); }
+@media (min-width: 40rem) {
+  .inside { grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr); }
+  .inside .shot { padding: 1rem 0 1rem 1rem; }
+  .inside .shot img { height: 100%; object-fit: cover; object-position: left top; }
+}
+
+/* Closed boxes: the label is the link, the side panel holds what the box contains. */
+.boxes { display: grid; gap: 0.875rem; list-style: none; margin: 1.25rem 0 0; padding: 0; }
+.crate + .boxes { margin-top: 0.875rem; }
+@media (min-width: 40rem) { .boxes { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+.box { position: relative; display: grid; grid-template-columns: minmax(0, 1fr) 6.25rem; padding-top: 0.625rem; box-shadow: 0 0.375rem 0.5rem rgba(0, 0, 0, 0.45); transition: translate 350ms cubic-bezier(0.16, 1, 0.3, 1); }
+/* Every closed box carries its lid: a darker band with a seam, which lifts when the box is picked. */
+.box::before { content: ''; position: absolute; left: -3px; right: -3px; top: 0; height: 0.625rem; box-shadow: 0 1px 2px rgba(0, 0, 0, 0.35); background: var(--lid); border-bottom: 1px solid var(--box-rule); transform-origin: 50% 100%; transition: translate 350ms cubic-bezier(0.16, 1, 0.3, 1), transform 350ms cubic-bezier(0.16, 1, 0.3, 1); }
+.box:has(a):hover, .box:focus-within { translate: 0 -0.25rem; }
+.box:has(a):hover::before, .box:focus-within::before { translate: 0 -0.375rem; transform: perspective(30rem) rotateX(35deg); }
+.box .tag { padding: 1rem 1.125rem; border-right: 1px solid var(--box-rule); }
+.box h3 { padding-bottom: 0.5rem; border-bottom: 1px solid var(--box-rule); font-size: 1.3125rem; font-weight: 700; font-stretch: 75%; text-transform: uppercase; line-height: 1.08; letter-spacing: 0.005em; }
+.box h3 a { text-decoration: none; }
+.box h3 a:hover { color: inherit; }
+/* The title link covers the whole box, so the box is what the reader clicks. */
+.box h3 a::after { content: ''; position: absolute; inset: 0; }
+.box .tag p { margin: 0.5rem 0 0; font-size: 0.9375rem; line-height: 1.45; }
+.box .meta { font-size: 0.8125rem; }
+.box .run { margin: 0; padding: 1rem 0.875rem; font-size: 0.8125rem; line-height: 1.35; }
+.box .run strong { display: block; font-size: 1.75rem; font-weight: 300; line-height: 1; margin-bottom: 0.25rem; }
+.box.project { --box-rule: rgba(28, 13, 6, 0.3); --lid: #c94e18; background: var(--accent); color: var(--accent-ink); }
+.box.project :focus-visible { outline-color: var(--accent-ink); }
+.box.article, .box.job { --box-rule: var(--line); --lid: #1d4245; background: var(--raised); }
+.box.job { grid-template-columns: minmax(0, 1fr) 9rem; }
+.box.job .points { margin-top: 0.75rem; }
+.box.job .run { color: var(--muted); }
+.boxes.jobs { grid-template-columns: minmax(0, 1fr); margin-top: 0; }
+@media (max-width: 39.99rem) { .box.job { grid-template-columns: minmax(0, 1fr); } .box.job .run { order: -1; padding-bottom: 0; } .box.job .tag { border-right: 0; } }
+.box.article .run { color: var(--muted); }
+.box.article .run strong { color: var(--text); }
+
 .actions { display: flex; flex-wrap: wrap; align-items: center; gap: 1rem 1.5rem; }
 .icons { display: flex; gap: 0.5rem; list-style: none; margin: 0; padding: 0; }
 .icons a { display: grid; place-items: center; width: 2.75rem; height: 2.75rem; border: 1px solid var(--line); border-radius: 6px; color: var(--icon); }
 .icons a:hover { color: var(--accent-hover); border-color: var(--accent-hover); }
 .icons svg { width: 1.25rem; height: 1.25rem; fill: currentColor; }
-.hero h1 .hello { color: var(--accent); font-size: clamp(1.5rem, 3vw, 2rem); font-weight: 400; text-transform: none; letter-spacing: 0; line-height: 1.6; }
 .button { display: inline-flex; align-items: center; min-height: 2.75rem; padding: 0 1.25rem; border-radius: 6px; background: var(--accent); color: var(--accent-ink); font-weight: 650; font-size: 0.9375rem; text-decoration: none; }
 a.button:hover { background: var(--accent-hover); color: var(--accent-ink); }
 
 .section { display: grid; gap: 2rem; padding-block: clamp(4rem, 9vw, 7rem); border-top: 1px solid var(--line); scroll-margin-top: 1rem; }
 .section-head { display: flex; align-items: baseline; gap: 1rem; }
-.section-head span { color: var(--ghost); font-size: clamp(1.25rem, 3vw, 2rem); font-weight: 200; font-variant-numeric: tabular-nums; }
-.section h2 { font-size: clamp(1.875rem, 3.8vw, 2.75rem); font-weight: 250; text-transform: uppercase; overflow-wrap: break-word; }
+.section h2 { overflow-wrap: break-word; }
 .section-body { min-width: 0; }
 /* Sections arrive with the scroll. In print, with reduced motion or without support they are simply there. */
 @media screen and (prefers-reduced-motion: no-preference) {
   @supports (animation-timeline: view()) {
     /* Longhands only: the minifier folds the timeline into the shorthand, which browsers reject.
        Each distance is capped by the screen height, so short screens are not left reading faded text. */
-    .section-head, .section-body, .cards > li, #experience .rows > li { animation-name: reveal; animation-timing-function: linear; animation-fill-mode: both; animation-timeline: view(); animation-range: entry min(6rem, 15svh) entry min(12rem, 30svh); }
+    .section-head, .section-body, .cards > li, #experience .jobs > li { animation-name: reveal; animation-timing-function: linear; animation-fill-mode: both; animation-timeline: view(); animation-range: entry min(6rem, 15svh) entry min(12rem, 30svh); }
     .section-body { animation-name: rise; animation-range: entry min(8rem, 15svh) entry min(22rem, 40svh); }
     /* Projects and jobs arrive one at a time, so their section body stays put. */
-    .cards > li, #experience .rows > li { animation-name: rise; animation-range: entry min(4rem, 10svh) entry min(12rem, 30svh); }
+    .cards > li, #experience .jobs > li { animation-name: rise; animation-range: entry min(4rem, 10svh) entry min(12rem, 30svh); }
     :is(#projects, #experience) .section-body { animation-name: none; }
     /* Side by side, the second card would otherwise arrive together with the first. */
     @media (min-width: 60rem) { .cards > li:nth-child(2) { animation-range: entry min(8rem, 18svh) entry min(16rem, 40svh); } }
     /* Beside its heading, the first job waits so the heading leads. */
-    @media (min-width: 60rem) { #experience .rows > li:first-child { animation-range: entry min(8rem, 18svh) entry min(16rem, 40svh); } }
+    @media (min-width: 60rem) { #experience .jobs > li:first-child { animation-range: entry min(8rem, 18svh) entry min(16rem, 40svh); } }
   }
 }
 /* Opacity finishes at the halfway point; the movement uses the whole range. */
@@ -219,7 +283,9 @@ footer a { display: inline-flex; align-items: center; min-width: 2.75rem; min-he
   /* Block flow, so a heading stays on the same page as what it introduces. */
   .section { display: block; }
   .section-head { break-after: avoid; margin-bottom: 2rem; }
-  .cards article, .rows article { break-inside: avoid; }
+  .cards article, .rows article, .box, .crate { break-inside: avoid; }
+  .lid { display: none; }
+  .box, .box.project, .box.article, .inside { background: none; color: var(--text); border: 1px solid var(--line); box-shadow: none; }
   .filter { display: none; }
   .hero { display: block; min-height: 0; padding-block: 1rem 2rem; }
   .art { width: 14rem; margin: 2rem auto 0; break-inside: avoid; }
