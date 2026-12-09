@@ -77,7 +77,7 @@ const { Content: About } = await render(about);
         {posts.length === 0 ? <p class="empty">{t.noArticles}</p> : (
           <ul class="boxes">
             {posts.slice(0, 4).map((p) => (
-              <li class="box article">
+              <li class:list={['box article', `is-${p.data.type}`]}>
                 <div class="tag">
                   <h3><a href={`${t.home}posts/${slugOf(p.id)}/`}>{p.data.title}</a></h3>
                   <p class="meta">{p.data.draft && <strong>{t.draft}</strong>}<span>{t[p.data.type]}</span><time datetime={p.data.date.toISOString()}>{formatDate(p.data.date, locale)}</time></p>

@@ -13,6 +13,15 @@ const other: Locale = locale === 'en' ? 'pt-br' : 'en';
 const fullTitle = title ? `${title} · Paulo Valleriote` : 'Paulo Valleriote';
 const desc = description ?? t.description;
 const url = (l: Locale) => new URL(ui[l].home + path, Astro.site).href;
+const isHome = Astro.url.pathname === t.home;
+// Articles opens the full list; on that list, and inside a post, it marks where the reader is.
+const articlesCurrent = path === 'articles/' ? 'page' : path.startsWith('posts/') ? 'true' : undefined;
+const nav: [string, string, string | undefined][] = [
+  [`${t.home}#projects`, t.projects, undefined],
+  [`${t.home}articles/`, t.articles, articlesCurrent],
+  [`${t.home}#about`, t.about, undefined],
+  [`${t.home}#experience`, t.experience, undefined],
+];
 ---
 <!doctype html>
 <html lang={t.lang}>
@@ -40,10 +49,11 @@ const url = (l: Locale) => new URL(ui[l].home + path, Astro.site).href;
   <body>
     <a class="skip" href="#content">{t.skip}</a>
     <header class="top wrap">
+      {!isHome && <a class="mark" href={t.home}>Paulo Valleriote</a>}
       <nav aria-label={t.nav}>
         <ol>
-          {[['projects', t.projects], ['articles', t.articles], ['about', t.about], ['experience', t.experience]].map(([id, label]) => (
-            <li><a href={`${t.home}#${id}`}>{label}</a></li>
+          {nav.map(([href, label, current]) => (
+            <li><a href={href} aria-current={current}>{label}</a></li>
           ))}
         </ol>
       </nav>

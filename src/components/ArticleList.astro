@@ -1,7 +1,7 @@
 ---
 import type { CollectionEntry } from 'astro:content';
 import TagList from './TagList.astro';
-import { slugOf } from '../lib/posts';
+import { slugOf, minutesOf } from '../lib/posts';
 import { ui, formatDate } from '../lib/ui';
 import type { Locale } from '../lib/parity';
 
@@ -10,15 +10,16 @@ const t = ui[locale];
 const Heading = heading;
 ---
 {posts.length === 0 ? <p class="empty">{t.noArticles}</p> : (
-  <ul class="rows">
+  <ul class="boxes stack">
     {posts.map((p) => (
-      <li data-tags={p.data.tags.join(' ')}>
-        <article class="linked">
+      <li class:list={['box article', `is-${p.data.type}`]} data-tags={p.data.tags.join(' ')}>
+        <article class="tag">
           <Heading><a href={`${t.home}posts/${slugOf(p.id)}/`}>{p.data.title}</a></Heading>
           <p class="meta">{p.data.draft && <strong>{t.draft}</strong>}<span>{t[p.data.type]}</span><time datetime={p.data.date.toISOString()}>{formatDate(p.data.date, locale)}</time></p>
-          <p>{p.data.description}</p>
+          <p class="desc">{p.data.description}</p>
           <TagList locale={locale} ids={p.data.tags} />
         </article>
+        <p class="run"><strong>{minutesOf(p.body)}</strong> {t.minutes}</p>
       </li>
     ))}
   </ul>

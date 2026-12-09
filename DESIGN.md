@@ -180,7 +180,7 @@ O trabalho fica guardado em caixas etiquetadas, empilhadas sobre um fundo teal q
 
 A cor vem do Legnaris, projeto do autor: teal profundo, texto cor de osso e um laranja lava que agora tem corpo. Projetos são caixas laranja; artigos e experiências, caixas de teal elevado. O laranja nunca pinta o chão da página. O sistema recusa o portfólio de freelancer com grade de skills e formulário, e o blog que esconde os projetos.
 
-Fora da home (lista de artigos, posts, página 404) o texto continua sendo a matéria principal: linhas finas, respiro e leitura em coluna estreita. As caixas são para itens de trabalho, não para prosa.
+A lista de artigos usa as mesmas caixas e o mesmo letreiro da home. Nos posts e na página 404 o texto continua sendo a matéria principal: linhas finas, respiro e leitura em coluna estreita. As caixas são para itens de trabalho, não para prosa.
 
 **Key Characteristics:**
 - Tema escuro único na tela; a impressão usa tinta escura sobre papel branco.
@@ -196,7 +196,7 @@ Paleta escura de teal profundo, com texto quente e um acento laranja que preench
 
 ### Primary
 - **Laranja Lava** (`laranja-lava`): corpo das caixas de projeto, tampa e borda de 3px da caixa aberta, botão principal, filtro escolhido, sublinhado de links, marcadores de lista, cursor de texto e seleção.
-- **Tampa de Lava** (`tampa-lava`): faixa da tampa nas caixas de projeto fechadas, mais escura que o corpo.
+- **Tampa de Lava** (`tampa-lava`): faixa da tampa nas caixas de projeto fechadas, mais escura que o corpo, e nas caixas de artigo de bastidores de projeto.
 - **Laranja Lava Claro** (`laranja-lava-claro`): hover, anel de foco e marcação de rascunho.
 - **Tinta sobre Lava** (`tinta-sobre-lava`): todo texto e o anel de foco dentro de preenchimento laranja.
 - **Fio sobre Lava** (`fio-sobre-lava`): costura da tampa e fios internos das caixas de projeto.
@@ -232,8 +232,7 @@ No papel os mesmos tokens são trocados: fundo branco, texto `#161210`, secundá
 - **Crate title** (900, largura 62, `clamp(2.5rem, 9vw, 3.5rem)`, 0.9): título da caixa aberta, em maiúsculas.
 - **Headline** (800, largura 62, até 2.25rem, 1): títulos das prateleiras e das seções, em maiúsculas, sem número.
 - **Box label** (700, largura 75, 1.3125rem, 1.08): o rótulo de cada caixa fechada, em maiúsculas, com fio abaixo.
-- **Title** (350, 1.625rem): títulos na lista de artigos.
-- **Page title** (250, até 4rem, `-0.015em`): título de post e da 404.
+- **Page title** (250, até 4rem, `-0.015em`): título de post e da 404. A lista de artigos usa o letreiro.
 - **Intro** (400, até 1.25rem, 1.55): bio da home, com no máximo 34ch; o trecho de prova vai em `osso-apagado`.
 - **Body** (400, 1.0625rem, 1.65): texto da interface.
 - **Reading** (400, 1.125rem, 1.75): corpo dos posts, com no máximo 68ch.
@@ -255,7 +254,7 @@ Na home, a partir de 60rem, a página tem duas colunas (0.8 e 1.2, intervalo `cl
 
 Cada prateleira é um título seguido das caixas; entre prateleiras há `shelf` de respiro. A caixa aberta ocupa a largura toda e, a partir de 40rem, divide-se em captura (1.5) e etiqueta (1). As caixas fechadas ficam em grade de 2 a partir de 40rem, com `box-gap` entre elas; experiências ficam uma por linha. Sobre e Experiência seguem como seções com fio no topo, título à esquerda (5) e conteúdo à direita (7) a partir de 60rem.
 
-O menu tem quatro itens sem número, na ordem Projetos, Artigos, Sobre, Experiência. Até 30rem o seletor de idioma sobe para cima do menu; abaixo de 21.5rem o menu vira uma grade 2×2.
+O menu tem quatro itens sem número, na ordem Projetos, Artigos, Sobre, Experiência. Até 30rem o seletor de idioma (e, fora da home, o nome) sobe para cima do menu; abaixo de 21.5rem o menu vira uma grade 2×2.
 
 Todo controle isolado tem alvo mínimo de `target`; links dentro de frases são exceção. Nas caixas, o alvo é a caixa inteira.
 
@@ -292,7 +291,7 @@ A direção é **tátil e marcante**: presença clara, contraste e resposta vis�
 Assinatura das listas de trabalho na home.
 - **Estrutura:** tampa de `box-lid` no topo, 3px mais larga que a caixa de cada lado, com costura de 1px e sombra de faixa; abaixo, etiqueta à esquerda (`box-padding`) e coluna lateral à direita (6.25rem; 9rem em experiências), separadas por fio vertical. O rótulo em `box-label` tem fio abaixo.
 - **Projeto:** corpo em laranja lava, tampa em tampa de lava, fios em fio sobre lava, texto e foco em tinta sobre lava.
-- **Artigo e experiência:** corpo em teal elevado, tampa em tampa teal, fios em osso linha; coluna lateral em osso apagado, com o número de minutos em osso.
+- **Artigo e experiência:** corpo em teal elevado, tampa em tampa teal, fios em osso linha; coluna lateral em osso apagado, com o número de minutos em osso. Artigos de bastidores de projeto (`type: project`) trocam a tampa por tampa de lava; o corpo continua teal e o tipo também aparece escrito.
 - **Ação:** o link do rótulo cobre a caixa inteira. No hover ou foco, a caixa sobe 0.25rem e a tampa se descola 0.375rem e inclina 35°, em 350ms com a curva de chegada. Experiências não têm link e não se movem.
 - **Estreito:** abaixo de 40rem a experiência empilha, com as datas acima da etiqueta.
 
@@ -301,14 +300,14 @@ A caixa do projeto em destaque, uma por página.
 - **Estrutura:** interior em teal elevado com borda de 3px em laranja lava e sombra de caixa; captura com sombra própria e etiqueta com título em `crate-title`, descrição em osso apagado, metadados e links de ação.
 - **Tampa:** faixa laranja de `crate-lid` presa pela borda de cima, em perspectiva. Em repouso fica inclinada a 40°; no hover ou foco dentro da caixa, abre para 30°. Na primeira vez que a caixa aparece (35% visível) a página a marca como aberta, e a tampa gira uma vez de 88° (quase fechada) para os 40° de repouso, em 1100ms com a curva de chegada e 150ms de atraso. Um script inline, rodando durante a leitura do HTML, a deixa fechada (88°) antes da primeira pintura, para que ela não apareça aberta e depois feche. Sem JavaScript ou com movimento reduzido, a tampa já está em repouso, aberta.
 
-### Linhas de artigo
-Fora da home, a lista de artigos continua sem caixa, separada por linhas `osso-linha`. Título em `title`, metadados em `meta` e `osso-apagado`. A linha inteira é clicável pelo link do título; no hover, o título fica em lava claro.
+### Lista de artigos
+Título da página em maiúsculas, com o tamanho e a largura do `display` (900, largura 62), sem fio abaixo; depois o filtro. Cada artigo é uma caixa de artigo de largura inteira, uma por linha, com intervalo de 1.25rem: rótulo, tipo e data, descrição em `osso-apagado` (até 60ch) e tags; minutos na coluna lateral. As tags ficam acima do link que cobre a caixa. Um artigo escondido pelo filtro some com a caixa (`.box[hidden]`).
 
 ### Tags e filtro
 As tags são links de texto com `#`, em `meta`, `osso-apagado`, com sublinhado laranja. Na página de artigos, o filtro é uma fileira de botões de altura `target`, canto `md` e borda `osso-linha`; o escolhido é preenchido em laranja lava. Um filtro por vez, guardado em `?tag=`.
 
 ### Navigation
-Menu de quatro itens no topo, em `label` maiúsculo, sem número e sem sublinhado; hover em lava claro. O seletor de idioma é um link sublinhado em osso apagado à direita. Há um link para pular ao conteúdo.
+Menu de quatro itens no topo, em `label` maiúsculo, sem número e sem sublinhado; hover em lava claro. Projetos, Sobre e Experiência são âncoras da home; Artigos abre a lista completa. Na lista ele leva `aria-current="page"` e, dentro de um post, `aria-current="true"`; nos dois casos ganha sublinhado laranja de 2px. Fora da home, o nome "Paulo Valleriote" abre o topo à esquerda, no letreiro (900, largura 62, 1.25rem), e leva à home; até 30rem ele divide a primeira linha com o seletor de idioma e o menu desce para a segunda. O seletor de idioma é um link sublinhado em osso apagado à direita. Há um link para pular ao conteúdo.
 
 ### Cabeçalho de seção
 Título em `headline`, sozinho, sem número nem rótulo acima. É o mesmo letreiro das prateleiras.
