@@ -1,0 +1,14 @@
+---
+import { adsClient, adsSlot } from '../lib/ads';
+import { ui } from '../lib/ui';
+import type { Locale } from '../lib/parity';
+
+const { locale } = Astro.props as { locale: Locale };
+---
+{adsSlot && (
+  <aside class="ad" aria-label={ui[locale].ad}>
+    <span class="ad-label">{ui[locale].ad}</span>
+    <ins class="adsbygoogle" style="display:block" data-ad-client={adsClient} data-ad-slot={adsSlot} data-ad-format="auto" data-full-width-responsive="true"></ins>
+    <script is:inline>(adsbygoogle = window.adsbygoogle || []).push({});</script>
+  </aside>
+)}

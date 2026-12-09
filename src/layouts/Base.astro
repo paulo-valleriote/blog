@@ -4,9 +4,10 @@ import '../styles/global.css';
 import { ui } from '../lib/ui';
 import { socials } from '../lib/profile';
 import type { Locale } from '../lib/parity';
+import { adsClient, adsSlot } from '../lib/ads';
 
-interface Props { locale: Locale; title?: string; description?: string; path?: string; noindex?: boolean }
-const { locale, title, description, path = '', noindex = false } = Astro.props;
+interface Props { locale: Locale; title?: string; description?: string; path?: string; noindex?: boolean; ads?: boolean }
+const { locale, title, description, path = '', noindex = false, ads = false } = Astro.props;
 const t = ui[locale];
 const other: Locale = locale === 'en' ? 'pt-br' : 'en';
 const fullTitle = title ? `${title} · Paulo Valleriote` : 'Paulo Valleriote';
@@ -34,6 +35,7 @@ const url = (l: Locale) => new URL(ui[l].home + path, Astro.site).href;
         <meta property="og:type" content={path ? 'article' : 'website'} />
       </>
     )}
+    {ads && adsSlot && <script is:inline async src={`https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=${adsClient}`} crossorigin="anonymous"></script>}
   </head>
   <body>
     <a class="skip" href="#content">{t.skip}</a>

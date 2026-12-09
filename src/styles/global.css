@@ -227,3 +227,6 @@ footer a { display: inline-flex; align-items: center; min-width: 2.75rem; min-he
   .figure canvas, .motion-toggle { display: none !important; }
   .has-depth .figure img { opacity: 1; }
 }
+
+.ad { display: grid; gap: 0.5rem; margin-block: 3rem; padding-block: 1rem; border-block: 1px solid var(--line); min-height: 8rem; }
+.ad-label { color: var(--ghost); font-size: 0.75rem; letter-spacing: 0.08em; text-transform: uppercase; }

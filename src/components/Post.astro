@@ -2,6 +2,7 @@
 import { render, type CollectionEntry } from 'astro:content';
 import Base from '../layouts/Base.astro';
 import TagList from './TagList.astro';
+import Ad from './Ad.astro';
 import { slugOf } from '../lib/posts';
 import { ui, formatDate } from '../lib/ui';
 import type { Locale } from '../lib/parity';
@@ -10,7 +11,7 @@ const { locale, post } = Astro.props as { locale: Locale; post: CollectionEntry<
 const t = ui[locale];
 const { Content } = await render(post);
 ---
-<Base locale={locale} title={post.data.title} description={post.data.description} path={`posts/${slugOf(post.id)}/`}>
+<Base locale={locale} title={post.data.title} description={post.data.description} path={`posts/${slugOf(post.id)}/`} ads>
   <article class="post">
     <header>
       <h1>{post.data.title}</h1>
@@ -23,6 +24,7 @@ const { Content } = await render(post);
       <TagList locale={locale} ids={post.data.tags} />
     </header>
     <div class="prose"><Content /></div>
+    <Ad locale={locale} />
     <p class="back"><a href={`${t.home}articles/`}>{t.back}</a></p>
   </article>
 </Base>
