@@ -180,7 +180,7 @@ O trabalho fica guardado em caixas etiquetadas, empilhadas sobre um fundo teal q
 
 A cor vem do Legnaris, projeto do autor: teal profundo, texto cor de osso e um laranja lava que agora tem corpo. Projetos são caixas laranja; artigos e experiências, caixas de teal elevado. O laranja nunca pinta o chão da página. O sistema recusa o portfólio de freelancer com grade de skills e formulário, e o blog que esconde os projetos.
 
-A lista de artigos usa as mesmas caixas e o mesmo letreiro da home. Nos posts e na página 404 o texto continua sendo a matéria principal: linhas finas, respiro e leitura em coluna estreita. As caixas são para itens de trabalho, não para prosa.
+A lista de artigos usa as mesmas caixas e o mesmo letreiro da home. Nos posts o cabeçalho é a etiqueta da caixa (faixa da tampa, título, fio, fatos e minutos), mas o corpo e a página 404 continuam com o texto como matéria principal: linhas finas, respiro e leitura em coluna estreita. As caixas são para itens de trabalho, não para prosa.
 
 **Key Characteristics:**
 - Tema escuro único na tela; a impressão usa tinta escura sobre papel branco.
@@ -232,7 +232,9 @@ No papel os mesmos tokens são trocados: fundo branco, texto `#161210`, secundá
 - **Crate title** (900, largura 62, `clamp(2.5rem, 9vw, 3.5rem)`, 0.9): título da caixa aberta, em maiúsculas.
 - **Headline** (800, largura 62, até 2.25rem, 1): títulos das prateleiras e das seções, em maiúsculas, sem número.
 - **Box label** (700, largura 75, 1.3125rem, 1.08): o rótulo de cada caixa fechada, em maiúsculas, com fio abaixo.
-- **Page title** (250, até 4rem, `-0.015em`): título de post e da 404. A lista de artigos usa o letreiro.
+- **Título de post** (700, largura normal, `clamp(2.25rem, 6vw, 3.5rem)`, 1.04, `-0.02em`): frase em caixa normal, pesada mas legível; o letreiro condensado fica para títulos curtos.
+- **Page title** (250, até 4rem, `-0.015em`): só a 404. A lista de artigos usa o letreiro.
+- **Intertítulos do post:** h2 em 700 a 1.75rem (`-0.01em`), h3 em 700 a 1.3125rem.
 - **Intro** (400, até 1.25rem, 1.55): bio da home, com no máximo 34ch; o trecho de prova vai em `osso-apagado`.
 - **Body** (400, 1.0625rem, 1.65): texto da interface.
 - **Reading** (400, 1.125rem, 1.75): corpo dos posts, com no máximo 68ch.
@@ -250,7 +252,7 @@ No papel os mesmos tokens são trocados: fundo branco, texto `#161210`, secundá
 
 Coluna central de até 76rem com margem lateral fluida (`gutter`); posts em 46rem.
 
-Na home, a partir de 60rem, a página tem duas colunas (0.8 e 1.2, intervalo `clamp(2rem, 4vw, 4rem)`): à esquerda o nome, a bio, as redes e a ilustração de até 26rem; quando a tela também tem ao menos 64rem de altura, essa coluna fica presa ao topo (`sticky`, 1.5rem) enquanto as prateleiras rolam à direita. Abaixo de 60rem tudo vira uma coluna, na ordem nome, bio, redes, ilustração (até 21rem) e prateleiras.
+A primeira tela da home ocupa a altura toda (`100svh`) sem o menu; em uma coluna, o hero preenche a tela e a ilustração repousa no pé. Na home, a partir de 60rem, a página tem duas colunas (0.8 e 1.2, intervalo `clamp(2rem, 4vw, 4rem)`): à esquerda o nome, a bio, as redes e a ilustração de até 26rem; quando a tela também tem ao menos 68rem de altura, essa coluna fica presa logo abaixo da barra (`sticky`, `--bar` + 1.5rem) enquanto as prateleiras rolam à direita. Abaixo de 60rem tudo vira uma coluna, na ordem nome, bio, redes, ilustração (até 21rem) e prateleiras.
 
 Cada prateleira é um título seguido das caixas; entre prateleiras há `shelf` de respiro. A caixa aberta ocupa a largura toda e, a partir de 40rem, divide-se em captura (1.5) e etiqueta (1). As caixas fechadas ficam em grade de 2 a partir de 40rem, com `box-gap` entre elas; experiências ficam uma por linha. Sobre e Experiência seguem como seções com fio no topo, título à esquerda (5) e conteúdo à direita (7) a partir de 60rem.
 
@@ -303,11 +305,17 @@ A caixa do projeto em destaque, uma por página.
 ### Lista de artigos
 Título da página em maiúsculas, com o tamanho e a largura do `display` (900, largura 62), sem fio abaixo; depois o filtro. Cada artigo é uma caixa de artigo de largura inteira, uma por linha, com intervalo de 1.25rem: rótulo, tipo e data, descrição em `osso-apagado` (até 60ch) e tags; minutos na coluna lateral. As tags ficam acima do link que cobre a caixa. Um artigo escondido pelo filtro some com a caixa (`.box[hidden]`).
 
+### Cabeçalho do post
+A etiqueta da caixa de onde o post saiu. No topo, uma faixa plana de `box-lid` na cor da tampa (tampa de lava em `type: project`, tampa teal em notas), sem sombra; depois título, resumo em `lede` e, sob um fio `osso-linha`, a linha de fatos: tipo, data e tags à esquerda; à direita, separada por fio vertical, a coluna de minutos (`run-number` sobre `run`). Um fio fecha o cabeçalho.
+
+### Mais artigos
+No fim do post, depois do anúncio, uma prateleira com o título "More articles / Mais artigos" em `headline`, as duas caixas de artigo mais recentes além do post atual (o mesmo componente da home) e o link para a lista. Sem outros posts, fica só o link.
+
 ### Tags e filtro
 As tags são links de texto com `#`, em `meta`, `osso-apagado`, com sublinhado laranja. Na página de artigos, o filtro é uma fileira de botões de altura `target`, canto `md` e borda `osso-linha`; o escolhido é preenchido em laranja lava. Um filtro por vez, guardado em `?tag=`.
 
 ### Navigation
-Menu de quatro itens no topo, em `label` maiúsculo, sem número e sem sublinhado; hover em lava claro. Projetos, Sobre e Experiência são âncoras da home; Artigos abre a lista completa. Na lista ele leva `aria-current="page"` e, dentro de um post, `aria-current="true"`; nos dois casos ganha sublinhado laranja de 2px. Fora da home, o nome "Paulo Valleriote" abre o topo à esquerda, no letreiro (900, largura 62, 1.25rem), e leva à home; até 30rem ele divide a primeira linha com o seletor de idioma e o menu desce para a segunda. O seletor de idioma é um link sublinhado em osso apagado à direita. Há um link para pular ao conteúdo.
+Menu de quatro itens no topo, em `label` maiúsculo, sem número e sem sublinhado; hover em lava claro. Projetos, Sobre e Experiência são âncoras da home; Artigos abre a lista completa. Na lista ele leva `aria-current="page"` e, dentro de um post, `aria-current="true"`; nos dois casos ganha sublinhado laranja de 2px. Na home a barra é fixa: no topo da página ela é transparente e mostra só o seletor de idioma; depois de 40px de rolagem ganha fundo `teal-abissal` e fio `osso-linha` embaixo, e o menu entra (opacidade e 0.5rem de descida, 300 a 400ms com a curva de chegada). O foco do teclado também revela o menu, e sem JavaScript ele fica sempre visível. As âncoras compensam a altura da barra (`--bar`: 4.25rem, 7rem até 30rem). Fora da home, o nome "Paulo Valleriote" abre o topo à esquerda, no letreiro (900, largura 62, 1.25rem), e leva à home; até 30rem ele divide a primeira linha com o seletor de idioma e o menu desce para a segunda. O seletor de idioma é um link sublinhado em osso apagado à direita. Há um link para pular ao conteúdo.
 
 ### Cabeçalho de seção
 Título em `headline`, sozinho, sem número nem rótulo acima. É o mesmo letreiro das prateleiras.

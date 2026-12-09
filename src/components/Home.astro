@@ -4,8 +4,9 @@ import { Image } from 'astro:assets';
 import Hero from './Hero.astro';
 import Base from '../layouts/Base.astro';
 import Section from './Section.astro';
-import { getPosts, slugOf, minutesOf } from '../lib/posts';
-import { ui, formatDate } from '../lib/ui';
+import ArticleBoxes from './ArticleBoxes.astro';
+import { getPosts } from '../lib/posts';
+import { ui } from '../lib/ui';
 import { experience, projects, socials } from '../lib/profile';
 import type { Locale } from '../lib/parity';
 
@@ -75,17 +76,7 @@ const { Content: About } = await render(about);
       <section id="articles" class="shelf" aria-labelledby="articles-title">
         <h2 id="articles-title" class="shelf-title">{t.articles}</h2>
         {posts.length === 0 ? <p class="empty">{t.noArticles}</p> : (
-          <ul class="boxes">
-            {posts.slice(0, 4).map((p) => (
-              <li class:list={['box article', `is-${p.data.type}`]}>
-                <div class="tag">
-                  <h3><a href={`${t.home}posts/${slugOf(p.id)}/`}>{p.data.title}</a></h3>
-                  <p class="meta">{p.data.draft && <strong>{t.draft}</strong>}<span>{t[p.data.type]}</span><time datetime={p.data.date.toISOString()}>{formatDate(p.data.date, locale)}</time></p>
-                </div>
-                <p class="run"><strong>{minutesOf(p.body)}</strong> {t.minutes}</p>
-              </li>
-            ))}
-          </ul>
+          <ArticleBoxes locale={locale} posts={posts.slice(0, 4)} />
         )}
         <p class="all"><a href={`${t.home}articles/`}>{t.allArticles}</a></p>
       </section>

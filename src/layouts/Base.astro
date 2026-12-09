@@ -48,7 +48,7 @@ const nav: [string, string, string | undefined][] = [
   </head>
   <body>
     <a class="skip" href="#content">{t.skip}</a>
-    <header class="top wrap">
+    <header class:list={['top wrap', { tuck: isHome }]}>
       {!isHome && <a class="mark" href={t.home}>Paulo Valleriote</a>}
       <nav aria-label={t.nav}>
         <ol>
@@ -59,6 +59,10 @@ const nav: [string, string, string | undefined][] = [
       </nav>
       <a class="lang" href={ui[other].home + path} hreflang={t.switchLang} lang={t.switchLang}>{t.switchTo}</a>
     </header>
+    {isHome && (
+      /* Runs while parsing: at the top of the home the menu waits tucked away, and it comes in once the page scrolls. */
+      <script is:inline>(() => { const bar = document.querySelector('.top.tuck'); if (!bar) return; const set = () => bar.classList.toggle('is-tucked', scrollY < 40); set(); addEventListener('scroll', set, { passive: true }); })();</script>
+    )}
     <main id="content" class="wrap"><slot /></main>
     <footer class="wrap">
       <a href={t.home}>Paulo Valleriote</a>
