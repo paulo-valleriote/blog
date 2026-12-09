@@ -1,0 +1,21 @@
+---
+import type { CollectionEntry } from 'astro:content';
+import { slugOf, minutesOf } from '../lib/posts';
+import { ui, formatDate } from '../lib/ui';
+import type { Locale } from '../lib/parity';
+
+/** Closed article boxes, two to a row: the home shelf and the end of a post. */
+const { locale, posts } = Astro.props as { locale: Locale; posts: CollectionEntry<'posts'>[] };
+const t = ui[locale];
+---
+<ul class="boxes">
+  {posts.map((p) => (
+    <li class:list={['box article', `is-${p.data.type}`]}>
+      <div class="tag">
+        <h3><a href={`${t.home}posts/${slugOf(p.id)}/`}>{p.data.title}</a></h3>
+        <p class="meta">{p.data.draft && <strong>{t.draft}</strong>}<span>{t[p.data.type]}</span><time datetime={p.data.date.toISOString()}>{formatDate(p.data.date, locale)}</time></p>
+      </div>
+      <p class="run"><strong>{minutesOf(p.body)}</strong> {t.minutes}</p>
+    </li>
+  ))}
+</ul>

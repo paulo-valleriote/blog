@@ -1,9 +1,8 @@
 ---
-const { id, number, title, wide = false } = Astro.props as { id: string; number: string; title: string; wide?: boolean };
+const { id, title, wide = false } = Astro.props as { id: string; title: string; wide?: boolean };
 ---
 <section id={id} class:list={['section', { wide }]} aria-labelledby={`${id}-title`}>
   <div class="section-head">
-    <span aria-hidden="true">{number}.</span>
     <h2 id={`${id}-title`}>{title}</h2>
   </div>
   <div class="section-body"><slot /></div>
